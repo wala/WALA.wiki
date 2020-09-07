@@ -1,8 +1,3 @@
----
-title: User Guide
-permalink: /User_Guide/
----
-
 WALA User's Guide Table of Contents
 ===================================
 

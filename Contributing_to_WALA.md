@@ -1,8 +1,3 @@
----
-title: Contributing to WALA
-permalink: /Contributing_to_WALA/
----
-
 For either bug fixes or enhancements, please try to run the [Regression
 Tests](/Regression_Tests "wikilink") before contributing code to WALA.
 

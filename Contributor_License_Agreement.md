@@ -1,8 +1,3 @@
----
-title: Contributor License Agreement
-permalink: /Contributor_License_Agreement/
----
-
 CONTRIBUTOR LICENSE AGREEMENT (CLA)
 
 I represent that I have authored or otherwise have the right to

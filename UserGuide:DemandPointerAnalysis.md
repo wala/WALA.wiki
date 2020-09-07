@@ -1,8 +1,3 @@
----
-title: UserGuide:DemandPointerAnalysis
-permalink: /UserGuide:DemandPointerAnalysis/
----
-
 [wala.core technical overview](/wala.core_technical_overview "wikilink")
 
 WALA's demand-driven pointer analysis, exposed through the

@@ -1,8 +1,3 @@
----
-title: CAst CallGraph Details
-permalink: /CAst_CallGraph_Details/
----
-
 Here, we give some technical details for those interested in the
 implementation of the call graph builder for CAst-based languages, i.e.,
 the Java source front ends and JavaScript.

@@ -1,8 +1,3 @@
----
-title: Eclipse:Launcher
-permalink: /Eclipse:Launcher/
----
-
 *What is an Eclipse launcher?*
 
 Eclipse store run configurations in files called launchers. You can

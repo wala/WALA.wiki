@@ -1,8 +1,3 @@
----
-title: GettingStarted:DOMAnalysis
-permalink: /GettingStarted:DOMAnalysis/
----
-
 Getting started with WALA DOM Analysis
 --------------------------------------
 

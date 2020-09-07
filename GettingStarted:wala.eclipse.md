@@ -1,8 +1,3 @@
----
-title: GettingStarted:wala.eclipse
-permalink: /GettingStarted:wala.eclipse/
----
-
 *Note for developers*: the `wala.eclipse` functionality is newer and
 less mature than the rest of the WALA, and so the APIs may be subject to
 more frequent churn and change. WALA newbies may want to experiment with

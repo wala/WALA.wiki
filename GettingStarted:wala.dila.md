@@ -1,8 +1,3 @@
----
-title: GettingStarted:wala.dila
-permalink: /GettingStarted:wala.dila/
----
-
 Dynamic Load-time Instrumentation Library for Java
 ==================================================
 

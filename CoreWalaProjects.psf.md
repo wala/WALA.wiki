@@ -1,8 +1,3 @@
----
-title: CoreWalaProjects.psf
-permalink: /CoreWalaProjects.psf/
----
-
 ` `<psf version="2.0">
 `   `<provider id="org.tigris.subversion.subclipse.core.svnnature">
 `      `<project reference="0.9.3,https://wala.svn.sourceforge.net/svnroot/wala/trunk/com.ibm.wala.core,com.ibm.wala.core"/>

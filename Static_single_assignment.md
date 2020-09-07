@@ -1,8 +1,3 @@
----
-title: Static single assignment
-permalink: /Static_single_assignment/
----
-
 **Static single assignment** is an intermediate representation in which
 every variable is assigned exactly once.
 

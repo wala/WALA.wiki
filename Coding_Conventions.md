@@ -1,8 +1,3 @@
----
-title: Coding Conventions
-permalink: /Coding_Conventions/
----
-
 1.  Normal Sun-style Java coding conventions, with **2-space indenting**
     and **132 columns**. Please indent with two spaces and don't use
     tabs. If using Eclipse, you can import the following coding styles

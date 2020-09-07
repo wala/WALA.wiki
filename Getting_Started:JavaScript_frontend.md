@@ -1,8 +1,3 @@
----
-title: Getting Started:JavaScript frontend
-permalink: /Getting_Started:JavaScript_frontend/
----
-
 We plan to improve this page with more details on how to get started
 with the JavaScript frontend. Feel free to make suggestions on the
 mailing list for what could be improved.

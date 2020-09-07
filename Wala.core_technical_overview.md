@@ -1,8 +1,3 @@
----
-title: Wala.core technical overview
-permalink: /Wala.core_technical_overview/
----
-
 This section of the user guide holds information on how to use
 facilities in
 [wala.core](http://wala.sourceforge.net/javadocs/com.ibm.wala.core/).

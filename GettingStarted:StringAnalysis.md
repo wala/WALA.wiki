@@ -1,8 +1,3 @@
----
-title: GettingStarted:StringAnalysis
-permalink: /GettingStarted:StringAnalysis/
----
-
 Getting started with WALA String Analysis
 -----------------------------------------
 

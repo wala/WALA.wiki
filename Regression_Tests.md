@@ -1,8 +1,3 @@
----
-title: Regression Tests
-permalink: /Regression_Tests/
----
-
 Currently we are running a substantial suite of regression tests at
 Watson. Some of these tests are proprietary, and some we've made
 open-source.

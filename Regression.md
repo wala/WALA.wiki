@@ -1,1 +1,0 @@
-1.  REDIRECT [Regression Tests](/Regression_Tests "wikilink")

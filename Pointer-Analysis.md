@@ -211,7 +211,7 @@ determines which methods get this treatment.
 ### Call-Site Sensitivity/K-CFA
 For call-site sensitivity, The context of each CGNode consists of the last k call sites of the call chains. Wala uses [CallString](https://github.com/wala/WALA/blob/3e78ff7dc6ae03337404aff53c5aa9635cef0152/com.ibm.wala.core/src/com/ibm/wala/ipa/callgraph/propagation/cfa/CallString.java) to record these call sites, and through [Util.makeNFABuilder()](https://github.com/wala/WALA/blob/677a292abe515f737278ad1b79a4fef853c6211e/com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/impl/Util.java#L552) or [Util.makeVanillaZeroOneContainerCFABuilder()](https://github.com/wala/WALA/blob/677a292abe515f737278ad1b79a4fef853c6211e/com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/impl/Util.java#L686) to create a call graph builder based on the call site sensitivity. For heap abstraction, Wala uses allocation sites([AllocationSite](https://github.com/wala/WALA/blob/677a292abe515f737278ad1b79a4fef853c6211e/com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/AllocationSite.java)) to represent, instead of the default type-based heap abstraction([ConcreteTypeKey](https://github.com/wala/WALA/blob/master/com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/ConcreteTypeKey.java)).
 
-Generally, the value of n is set to 2 during analysis to achieve the best tradeoff between precision and scalability.
+Generally, the value of n is set to 2 during analysis to achieve the best tradeoff between precision and scalability, you can adjust according to your actual situation
 
 ### Contexts for Reflection
 

@@ -1,5 +1,3 @@
-[wala.core technical overview](/wala.core_technical_overview "wikilink")
-
 WALA's demand-driven pointer analysis, exposed through the
 [`DemandRefinementPointsTo`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/demandpa/alg/DemandRefinementPointsTo.html)
 class, implements the analysis presented in the paper ["Refinement-Based

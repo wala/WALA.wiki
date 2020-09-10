@@ -217,7 +217,7 @@ Object-Sensitivity is regarded as arguably the best for pointer analysis in obje
 
 - For virtual method calls, the context is an [AllocationStringContext](https://github.com/wala/WALA/blob/aa6601d312fbd0e11532fa463a56cefe7e5c99f3/com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/cfa/AllocationStringContext.java), which contains an [AllocationString](https://github.com/wala/WALA/blob/aa6601d312fbd0e11532fa463a56cefe7e5c99f3/com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/cfa/AllocationString.java) inside.
 - For static method calls, a few well-known static factory methods from the standard libraries use [CallerSiteContext](https://github.com/wala/WALA/blob/master/com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/cfa/CallerSiteContext.java). Otherwise, directly copy the context of the last non-static method as the context of the called method.
-- for an object(fixed at allocation) : The heap context is the same as the context of CGNode, has the same number of allocation sites.
+- For an object(fixed at allocation) : The heap context is the same as the context of CGNode, has the same number of allocation sites.
 
 ### Contexts for Reflection
 

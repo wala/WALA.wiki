@@ -34,6 +34,6 @@ These are tools / libraries created by other groups that build on or enhance WAL
 #### Scala Libraries
 [WALAFacade](https://github.com/cos/WALAFacade) is a Scala library that enables more idiomatic use of WALA from Scala code.  The CUPLV [walautil](https://github.com/cuplv/walautil) project is a collection of utility methods for WALA projects written in Scala.
 
-### SWAN
+#### SWAN
 
 [SWAN](https://github.com/themaplelab/swan) is an open-source static analysis framework that allows robust program analyses of Swift programs using IBM’s T.J. Watson Libraries for Analysis (WALA). To provide a wide range of analyses for Swift, SWAN provides both a command line interface, and a graphical user interface in the form of a VS Code extension. The developer can use these front ends to configure, run, and view the analysis results. To learn more about the project, please visit https://github.com/themaplelab/swan.

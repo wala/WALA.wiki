@@ -254,7 +254,7 @@ following:
     know are irrelevant to the application. Exclusions are specified in
     an exclusions file passed to the appropriate method of
     `AnalysisScopeReader`. For an example, see
-    [`Java60RegressionExclusions.txt`](https://github.com/wala/WALA/blob/master/com.ibm.wala.core.tests/dat/Java60RegressionExclusions.txt).
+    [`Java60RegressionExclusions.txt`](https://github.com/wala/WALA/blob/ca9d5cb851838b692cb1e55e3c1a09d77de24574/com.ibm.wala.core/src/main/resources/Java60RegressionExclusions.txt).
 -   Analyze an older version of the standard libraries, e.g., from
     Java 1.4.
 -   Reduce the context sensitivity of the pointer analysis (see above).

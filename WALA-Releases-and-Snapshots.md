@@ -68,7 +68,7 @@ git tag -a vX.Y.Z -m "Version X.Y.Z"
 
 Upload the release files to the staging area for Maven Central:
 ```
-./gradlew -Dorg.gradle.parallel=false clean publishAllPublicationsToMavenRepository
+./gradlew --no-parallel clean publishAllPublicationsToMavenRepository
 ```
 This step may take several minutes.  Also, it will sign the archives, so if you don't have gpg set up correctly, it will fail.  The `-Dorg.gradle.parallel=false` is important, to prevent parallel uploads of artifacts, which doesn't work.
 

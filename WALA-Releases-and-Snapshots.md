@@ -70,7 +70,7 @@ Upload the release files to the staging area for Maven Central:
 ```
 ./gradlew --no-parallel clean publishAllPublicationsToMavenRepository
 ```
-This step may take several minutes.  Also, it will sign the archives, so if you don't have gpg set up correctly, it will fail.  The `-Dorg.gradle.parallel=false` is important, to prevent parallel uploads of artifacts, which doesn't work.
+This step may take several minutes.  Also, it will sign the archives, so if you don't have gpg set up correctly, it will fail.  The `--no-parallel` flag is important, to prevent parallel uploads of artifacts, which doesn't work.
 
 Then, update the version to the next snapshot, e.g.:
 ```

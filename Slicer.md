@@ -22,6 +22,7 @@ statement representing a normal SSA IR instruction, use the
 `NormalStatement` class; this class identifies an instruction via its
 index into the IR `getInstructions()` array.
 
+
 ### Statement Types
 
 `Statements` in a slice may be of the following types:
@@ -181,3 +182,7 @@ bytecode. Thus, these Java statements will never appear in the slice.
 ### Mapping slices to source code
 
 See details at [[Mapping to source code]].
+
+### Executable slices
+
+The slices produced by WALA are not necessarily executable; WALA's implementation computes a _closure slice_ (for the difference, see [here](https://research.cs.wisc.edu/wpis/papers/tr1711.pdf)).  Extra work may be required to compute executable slices.

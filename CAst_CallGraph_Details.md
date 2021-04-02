@@ -40,7 +40,7 @@ variable and treating lexical accesses appropriately. Specifically:
 -   Lexical accesses are determined by building symbol tables while
     generating the CAst from a language-specific AST. The relevant code
     is in
-    [`AstTranslator`](https://github.com/wala/WALA/blob/master/com.ibm.wala.cast/source/java/com/ibm/wala/cast/ir/translator/AstTranslator.java),
+    [`AstTranslator`](https://github.com/wala/WALA/blob/master/com.ibm.wala.cast/src/main/java/com/ibm/wala/cast/ir/translator/AstTranslator.java),
     e.g., the `doLexicallyScopedRead` and `doLexicallyScopedWrite`
     methods. Note that with this scheme, we expect the implementation of
     `AstTranslator.useLocalValuesForLexicalVars()` to return `false`.

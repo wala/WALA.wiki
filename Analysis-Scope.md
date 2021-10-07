@@ -19,6 +19,12 @@ lines for `Primordial` should do the right thing:
     Primordial,Java,stdlib,none
     Primordial,Java,jarFile,primordial.jar.model
 
+If you would like to analyze some other version of the Java standard library, remove the
+`Primordial,Java,stdlib,none` line, and instead add lines of the form
+`Primordial,Java,stdlib,/path/to/lib.jar` for each standard library jar file
+you would like to analyze (e.g., an `rt.jar` file).  Retain the `Primordial,Java,jarFile,primordial.jar.model`
+line so that appropriate library models are used.
+
 `Extension` entries should be used for other libraries used by the
 application, while `Application` entries should be used for the
 application code itself. Some valid values of _Type_ are:

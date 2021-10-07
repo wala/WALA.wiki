@@ -14,7 +14,7 @@ However at run-time, these will all be resolved to a single entity: `< Primordia
 
 In WALA, an [`IMethod`] represents the unique entity that will arise at run-time, while a [`MethodReference`] can represent any of the possible names that arise in the bytecode.
 
-Similarly, an [`IClass`] represents the unique entity that will arise at run-time, while a [`TypeReference`] can represent any of the possible names for a type that arise at runtime. Note that in Java the unique name of a class is actually a pair of a *classloader x packagename.typename*. So a `TypeReference` actually consists of a [`ClassLoaderReference`] x [`TypeName`].
+Similarly, an [`IClass`] represents the unique entity that will arise at run-time, while a [`TypeReference`] can represent any of the possible names for a type that arise at runtime. Note that in Java the unique name of a class is actually a pair of a *classloader x packagename.typename*. So a `TypeReference` actually consists of a [`ClassLoaderReference`] x [`TypeName`] (see [[Class Hierarchy Basics]] for further details).
 
 There's similar logic between [`FieldReference`] and [`IField`], and [`ClassLoaderReference`] and [`IClassLoader`].
 

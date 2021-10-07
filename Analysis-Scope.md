@@ -44,3 +44,19 @@ Primordial,Java,jarFile,primordial.jar.model
 Extension,Java,jarFile,/workspace/myapp/lib/someLib.jar
 Application,Java,binaryDir,/workspace/myApp/bin
 ```
+
+Exclusions files
+----------------
+
+An exclusions file is a text file giving patterns of class names that should be excluded from an `AnalysisScope`.
+Using an exclusions file can help with the scalability of analyses like call graph construction, in the case where
+certain classes are present but known to be irrelevant (or likely irrelevant) to the analysis.  Note that excluding
+relevant classes could be a source of analysis unsoundness.
+
+Each line in an exclusions file excludes classes in a package or set of packages, e.g.:
+```
+java\/awt\/.*
+javax\/swing\/.*
+sun\/awt\/.*
+```
+A full example is [here](https://github.com/wala/WALA/blob/505ada7914f87cbfeb0394e7c42db8fbbd72855f/com.ibm.wala.core/src/main/resources/Java60RegressionExclusions.txt).

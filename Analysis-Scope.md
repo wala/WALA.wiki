@@ -1,19 +1,19 @@
 An `AnalysisScope` specifies the application and library code to be
 analyzed.
-[`AnalysisScopeReader.makeJavaBinaryAnalysisScope()`](https://wala.github.io/javadoc/com/ibm/wala/core/util/config/AnalysisScopeReader.html#makeJavaBinaryAnalysisScope-java.lang.String-java.io.File-))
+[`AnalysisScopeReader.makeJavaBinaryAnalysisScope()`](https://wala.github.io/javadoc/com/ibm/wala/core/util/config/AnalysisScopeReader.html#makeJavaBinaryAnalysisScope-java.lang.String-java.io.File-)
 constructs an `AnalysisScope` given a Java classpath String and an
 exclusions file (discussed further below). For more control, use the
 [`AnalysisScopeReader.readJavaScope()`](https://wala.github.io/javadoc/com/ibm/wala/core/util/config/AnalysisScopeReader.html#readJavaScope-java.lang.String-java.io.File-java.lang.ClassLoader-)
-method, whose first parameter is the name of a text <em>scope file</em>
+method, whose first parameter is the name of a text _scope file_
 specifying the analysis scope. A scope file has lines of the following
 format:
 
     Classloader,Language,Type,Location
 
-For Java, <em>Classloader</em> is one of `Primordial`, `Extension`, or
+For Java, _Classloader_ is one of `Primordial`, `Extension`, or
 `Application` (see [[Naming Java Entities]]). `Primordial` is
-reserved for the Java standard libraries. If you've set up your
-`wala.properties` file correctly (see [[Getting Started]], the following two
+reserved for the Java standard libraries.  If you want to use the same standard
+library as the JVM WALA is running on for analysis, the following two
 lines for `Primordial` should do the right thing:
 
     Primordial,Java,stdlib,none
@@ -21,7 +21,7 @@ lines for `Primordial` should do the right thing:
 
 `Extension` entries should be used for other libraries used by the
 application, while `Application` entries should be used for the
-application code itself. Valid values of <em>Type</em> are:
+application code itself. Some valid values of _Type_ are:
 
 -   `classFile` for a single `.class` file
 -   `binaryDir` for a directory containing class files (with the
@@ -30,7 +30,7 @@ application code itself. Valid values of <em>Type</em> are:
 -   `sourceFile` and `sourceDir` for source files (for use with a Java
     source frontend)
 
-<em>Location</em> should give the appropriate filesystem path. Here's a
+_Location_ should give the appropriate filesystem path. Here's a
 full example:
 ```
 Primordial,Java,stdlib,none

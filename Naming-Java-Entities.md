@@ -1,15 +1,16 @@
 In bytecode, there can be more than one name for a single given entity that arises at runtime.
 
-For example, suppose you have `class B extends java.lang.Object`, `class A extends B`, and neither `A` nor `B` overrides `java.lang.Object.toString()`.
+For example, suppose you have classes `A` and `B` in package `foo`, where `A` extends `B`.  Further, 
+neither `A` nor `B` overrides `java.lang.Object.toString()`.
 
 The following are all legal names for a method that might arise in the bytecode:
 
-* `< Application, LA, toString() >`
-* `< Application, LB, toString() >`
+* `< Application, Lfoo/A, toString() >`
+* `< Application, Lfoo/B, toString() >`
 * `< Application, Ljava/lang/Object, toString() >`
 * `< Primordial, Ljava/lang/Object, toString() >`
 
-However at run-time, these will all be resolved to a single entity: &lt;tt&gt;< Primordial,  Ljava/lang/Object, toString() ></tt>
+However at run-time, these will all be resolved to a single entity: `< Primordial, Ljava/lang/Object, toString()>`.
 
 In WALA, an [`IMethod`] represents the unique entity that will arise at run-time, while a [`MethodReference`] can represent any of the possible names that arise in the bytecode.
 

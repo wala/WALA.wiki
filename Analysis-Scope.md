@@ -1,9 +1,9 @@
 An `AnalysisScope` specifies the application and library code to be
 analyzed.
-[`AnalysisScopeReader.makeJavaBinaryAnalysisScope()`](https://wala.github.io/javadoc/com/ibm/wala/util/config/AnalysisScopeReader.html#makeJavaBinaryAnalysisScope(java.lang.String,%20java.io.File))
+[`AnalysisScopeReader.makeJavaBinaryAnalysisScope()`](https://wala.github.io/javadoc/com/ibm/wala/core/util/config/AnalysisScopeReader.html#makeJavaBinaryAnalysisScope-java.lang.String-java.io.File-))
 constructs an `AnalysisScope` given a Java classpath String and an
 exclusions file (discussed further below). For more control, use the
-[`AnalysisScopeReader.readJavaScope()`](https://wala.github.io/javadoc/com/ibm/wala/util/config/AnalysisScopeReader.html#readJavaScope(java.lang.String,%20java.io.File,%20java.lang.ClassLoader))
+[`AnalysisScopeReader.readJavaScope()`](https://wala.github.io/javadoc/com/ibm/wala/core/util/config/AnalysisScopeReader.html#readJavaScope-java.lang.String-java.io.File-java.lang.ClassLoader-)
 method, whose first parameter is the name of a text <em>scope file</em>
 specifying the analysis scope. A scope file has lines of the following
 format:

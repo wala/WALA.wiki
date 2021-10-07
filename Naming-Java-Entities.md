@@ -18,7 +18,7 @@ Similarly, an [`IClass`] represents the unique entity that will arise at run-tim
 
 There's similar logic between [`FieldReference`] and [`IField`], and [`ClassLoaderReference`] and [`IClassLoader`].
 
-A [`ClassHierarchy`] object allows for resolving references to run-time entities (<em>e.g.</em>, getting an [`IMethod`] object from a [`MethodReference`]): see [`ClassHierarchy.resolveMethod()`], [`ClassHierarchy.resolveField()`], etc. (see <UserGuide:ClassHierarchy> for more details on class hierarchies).
+A [`ClassHierarchy`] object allows for resolving references to run-time entities (<em>e.g.</em>, getting an [`IMethod`] object from a [`MethodReference`]): see [`ClassHierarchy.resolveMethod()`], [`ClassHierarchy.resolveField()`], etc. (see [[Class Hierarchy Basics]] for more details on class hierarchies and class loaders).
 
 Note that most names of entities (e.g. `TypeReference`, `TypeName`, `MethodReference`) are canonicalized via hash-consing, to save space.
 
@@ -32,9 +32,6 @@ Note that most names of entities (e.g. `TypeReference`, `TypeName`, `MethodRefer
   [`ClassHierarchy.resolveMethod()`]: https://wala.github.io/javadoc/com/ibm/wala/ipa/cha/ClassHierarchy.html#resolveMethod-com.ibm.wala.types.MethodReference-
   [`ClassHierarchy.resolveField()`]: https://wala.github.io/javadoc/com/ibm/wala/ipa/cha/ClassHierarchy.html#resolveField-com.ibm.wala.types.FieldReference-
 
-  [wala.core technical overview]: wala.core_technical_overview "wikilink"
-  [`IMethod`]: https://wala.github.io/javadoc/com/ibm/wala/classLoader/IMethod.html
-  [`MethodReference`]: https://wala.github.io/javadoc/com/ibm/wala/types/MethodReference.html
   [`IClass`]: https://wala.github.io/javadoc/com/ibm/wala/classLoader/IClass.html
   [`TypeReference`]: https://wala.github.io/javadoc/com/ibm/wala/types/TypeReference.html
   [`ClassLoaderReference`]: https://wala.github.io/javadoc/com/ibm/wala/types/ClassLoaderReference.html

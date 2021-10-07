@@ -1,5 +1,5 @@
 WALA's demand-driven pointer analysis, exposed through the
-[`DemandRefinementPointsTo`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/demandpa/alg/DemandRefinementPointsTo.html)
+[`DemandRefinementPointsTo`](https://wala.github.io/javadoc/com/ibm/wala/demandpa/alg/DemandRefinementPointsTo.html)
 class, implements the analysis presented in the paper ["Refinement-Based
 Context-Sensitive Points-To Analysis for
 Java"](http://doi.acm.org/10.1145/1133255.1134027) and in [Manu
@@ -30,11 +30,11 @@ crashes (see note in
 ### Heap Model
 
 The analysis also requires a
-[`HeapModel`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ipa/callgraph/propagation/HeapModel.html)
+[`HeapModel`](https://wala.github.io/javadoc/com/ibm/wala/ipa/callgraph/propagation/HeapModel.html)
 to determine how to abstract pointers and heap locations (see
 [UserGuide:PointerAnalysis](/UserGuide:PointerAnalysis "wikilink")). The
 analysis has mostly been tested with a `HeapModel` obtained from calling
-\[<http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ipa/callgraph/impl/Util.html#makeVanillaZeroOneCFABuilder(com.ibm.wala.ipa.callgraph.AnalysisOptions,%20com.ibm.wala.ipa.callgraph.AnalysisCache,%20com.ibm.wala.ipa.cha.IClassHierarchy,%20com.ibm.wala.ipa.callgraph.AnalysisScope>)
+\[<https://wala.github.io/javadoc/com/ibm/wala/ipa/callgraph/impl/Util.html#makeVanillaZeroOneCFABuilder(com.ibm.wala.ipa.callgraph.AnalysisOptions,%20com.ibm.wala.ipa.callgraph.AnalysisCache,%20com.ibm.wala.ipa.cha.IClassHierarchy,%20com.ibm.wala.ipa.callgraph.AnalysisScope>)
 `Util.makeVanillaZeroOneCFABuilder()`\], but other heap models should
 work.
 
@@ -42,63 +42,63 @@ work.
 
 The analysis can be extended to have more precision or to track other
 properties using a
-[`StateMachine`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/demandpa/alg/statemachine/StateMachine.html).
+[`StateMachine`](https://wala.github.io/javadoc/com/ibm/wala/demandpa/alg/statemachine/StateMachine.html).
 For example, context sensitivity is implemented through the use of a
-[`ContextSensitiveStateMachine`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/demandpa/alg/ContextSensitiveStateMachine.html).
+[`ContextSensitiveStateMachine`](https://wala.github.io/javadoc/com/ibm/wala/demandpa/alg/ContextSensitiveStateMachine.html).
 The `DemandRefinementPointsTo` constructor takes a
-[`StateMachineFactory`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/demandpa/alg/statemachine/StateMachineFactory.html)
+[`StateMachineFactory`](https://wala.github.io/javadoc/com/ibm/wala/demandpa/alg/statemachine/StateMachineFactory.html)
 as a parameter; the factory is used to create a new `StateMachine`
 object for each query and for each refinement pass. For
 context-insensitive analysis, pass in a
-[`DummyStateMachine.Factory`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/demandpa/alg/statemachine/DummyStateMachine.Factory.html)
+[`DummyStateMachine.Factory`](https://wala.github.io/javadoc/com/ibm/wala/demandpa/alg/statemachine/DummyStateMachine.Factory.html)
 object.
 
 ### Refinement Policy
 
 A
-[`RefinementPolicy`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/demandpa/alg/refinepolicy/RefinementPolicy.html)
+[`RefinementPolicy`](https://wala.github.io/javadoc/com/ibm/wala/demandpa/alg/refinepolicy/RefinementPolicy.html)
 dictates how the analysis handles field accesses and method calls, and
 also specifies the budgets for each refinement pass. By default, the
 analysis uses a
-[`SinglePassRefinementPolicy`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/demandpa/alg/refinepolicy/SinglePassRefinementPolicy.html)
+[`SinglePassRefinementPolicy`](https://wala.github.io/javadoc/com/ibm/wala/demandpa/alg/refinepolicy/SinglePassRefinementPolicy.html)
 that leads to a single analysis pass with no field sensitivity or
 on-the-fly call graph refinement. Other useful refinement policies
 include the
-[`ManualRefinementPolicy`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/demandpa/alg/refinepolicy/ManualRefinementPolicy.html),
+[`ManualRefinementPolicy`](https://wala.github.io/javadoc/com/ibm/wala/demandpa/alg/refinepolicy/ManualRefinementPolicy.html),
 which refines for certain hand-specified fields (mostly `java.util`
 collections classes), and the
-[`TunedRefinementPolicy`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/demandpa/alg/refinepolicy/TunedRefinementPolicy.html),
+[`TunedRefinementPolicy`](https://wala.github.io/javadoc/com/ibm/wala/demandpa/alg/refinepolicy/TunedRefinementPolicy.html),
 which attempts to discover which fields and method calls are important
 to treat precisely.
 
 Similar to state machines, the refinement policy is changed through
 setting a
-[`RefinementPolicyFactory`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/demandpa/alg/refinepolicy/RefinementPolicyFactory.html)
+[`RefinementPolicyFactory`](https://wala.github.io/javadoc/com/ibm/wala/demandpa/alg/refinepolicy/RefinementPolicyFactory.html)
 with a call to
-\[<http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/demandpa/alg/DemandRefinementPointsTo.html#setRefinementPolicyFactory(com.ibm.wala.demandpa.alg.refinepolicy.RefinementPolicyFactory>)
+\[<https://wala.github.io/javadoc/com/ibm/wala/demandpa/alg/DemandRefinementPointsTo.html#setRefinementPolicyFactory(com.ibm.wala.demandpa.alg.refinepolicy.RefinementPolicyFactory>)
 `DemandRefinementPointsTo.setRefinementPolicyFactory()`\].
 
 Running The Analysis
 --------------------
 
 The most straightforward way to run the analysis is to call the
-\[<http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/demandpa/alg/DemandRefinementPointsTo.html#getPointsTo(com.ibm.wala.ipa.callgraph.propagation.PointerKey>)
+\[<https://wala.github.io/javadoc/com/ibm/wala/demandpa/alg/DemandRefinementPointsTo.html#getPointsTo(com.ibm.wala.ipa.callgraph.propagation.PointerKey>)
 `getPointsTo()`\] method that just takes a
-[`PointerKey`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ipa/callgraph/propagation/PointerKey.html)
+[`PointerKey`](https://wala.github.io/javadoc/com/ibm/wala/ipa/callgraph/propagation/PointerKey.html)
 as an argument. (The `PointerKey` should be obtained from the same
 `HeapModel` used to initialize the analysis.) If the analysis is able to
 compute a result in the budget specified by the `RefinementPolicy`, that
 result is returned; otherwise, the analysis returns `null`.
 
 For more control over the analysis, call the
-\[<http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/demandpa/alg/DemandRefinementPointsTo.html#getPointsTo(com.ibm.wala.ipa.callgraph.propagation.PointerKey,%20com.ibm.wala.demandpa.genericutil.Predicate>)
+\[<https://wala.github.io/javadoc/com/ibm/wala/demandpa/alg/DemandRefinementPointsTo.html#getPointsTo(com.ibm.wala.ipa.callgraph.propagation.PointerKey,%20com.ibm.wala.demandpa.genericutil.Predicate>)
 `getPointsTo()`\] method that takes both a `PointerKey` and a
-[`Predicate`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/demandpa/genericutil/Predicate.html)
+[`Predicate`](https://wala.github.io/javadoc/com/ibm/wala/demandpa/genericutil/Predicate.html)
 as arguments. The `Predicate` specifies the condition that the result
 points-to set should ideally satisfy. (For example, if the points-to set
 is used for checking downcast safety, the predicate would check that no
 instance key in the set would cause a downcast failure.) The method
 returns both the points-to set (again possibly `null`) and a
-[`PointsToResult`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/demandpa/alg/DemandRefinementPointsTo.PointsToResult.html)
+[`PointsToResult`](https://wala.github.io/javadoc/com/ibm/wala/demandpa/alg/DemandRefinementPointsTo.PointsToResult.html)
 indicating whether the (1) predicate was satisfied, (2) no more
 refinement was possible, or (3) the analysis budget was exceeded.

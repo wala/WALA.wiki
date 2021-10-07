@@ -65,7 +65,7 @@ We will now step through a few example programs, which will analyze the JLex pro
 
 -   **Tip**: We recommend you use the [Eclipse Launcher](http://wala.sourceforge.net/wiki/index.php/Eclipse:Launcher) we have provided for each example program. If you create your own launch configuration, be sure to specify an adequate heap size, such as 800MB via VM argument `-Xmx800MB`.
 
-### Example 1: [SWTTypeHierarchy](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/examples/drivers/SWTTypeHierarchy.html)
+### Example 1: [SWTTypeHierarchy](https://wala.github.io/javadoc/com/ibm/wala/examples/drivers/SWTTypeHierarchy.html)
 
 Our first example program will do the following:
 
@@ -76,7 +76,7 @@ Use the [Eclipse Launcher](http://wala.sourceforge.net/wiki/index.php/Eclipse:La
 
 Problems? See [Troubleshooting](http://wala.sourceforge.net/wiki/index.php/UserGuide:Troubleshooting).
 
-### Example 2: [PDFTypeHierarchy](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/examples/drivers/PDFTypeHierarchy.html)
+### Example 2: [PDFTypeHierarchy](https://wala.github.io/javadoc/com/ibm/wala/examples/drivers/PDFTypeHierarchy.html)
 
 This example builds a Java type hierarchy, renders a vizualization of the tree using [dot](http://www.graphviz.org/), and visualizes it using a PDF viewer.
 
@@ -96,11 +96,11 @@ The `com.ibm.wala.core.tests` project contains a number of other simple driver p
 
 As of this writing, in addition to Examples 1-2, available example drivers include:
 
--   [`ClassPrinter`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/shrikeBT/shrikeCT/tools/ClassPrinter.html) : the WALA (Shrike) equivalent of `javap` (in the shrike project)
--   [`PDFCallGraph`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/examples/drivers/PDFCallGraph.html): builds a call graph and shows a PDF represention generated with dot
--   [`PDFWalaIR`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/examples/drivers/PDFWalaIR.html): builds a WALA IR for a method and shows a PDF representation generated with dot
--   [`SWTCallGraph`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/examples/drivers/SWTCallGraph.html): builds a call graph and spawns an SWT TreeViewer to browse it
--   [`SWTPointsTo`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/examples/drivers/SWTPointsTo.html): performs pointer analysis and spawns an SWT TreeViewer to browse the results
+-   [`ClassPrinter`](https://wala.github.io/javadoc/com/ibm/wala/shrikeBT/shrikeCT/tools/ClassPrinter.html) : the WALA (Shrike) equivalent of `javap` (in the shrike project)
+-   [`PDFCallGraph`](https://wala.github.io/javadoc/com/ibm/wala/examples/drivers/PDFCallGraph.html): builds a call graph and shows a PDF represention generated with dot
+-   [`PDFWalaIR`](https://wala.github.io/javadoc/com/ibm/wala/examples/drivers/PDFWalaIR.html): builds a WALA IR for a method and shows a PDF representation generated with dot
+-   [`SWTCallGraph`](https://wala.github.io/javadoc/com/ibm/wala/examples/drivers/SWTCallGraph.html): builds a call graph and spawns an SWT TreeViewer to browse it
+-   [`SWTPointsTo`](https://wala.github.io/javadoc/com/ibm/wala/examples/drivers/SWTPointsTo.html): performs pointer analysis and spawns an SWT TreeViewer to browse the results
 
 Getting started with WALA CAst, the front end for multiple source languages
 ---------------------------------------------------------------------------

@@ -10,10 +10,10 @@ graph construction.
 A pointer analysis context-sensitivity policy can vary in two
 dimensions:
 
--   [`HeapModel`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ipa/callgraph/propagation/HeapModel.html):
+-   [`HeapModel`](https://wala.github.io/javadoc/com/ibm/wala/ipa/callgraph/propagation/HeapModel.html):
     how does the pointer analysis model abstract pointers and heap
     locations?
--   [`ContextSelector`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ipa/callgraph/ContextSelector.html):
+-   [`ContextSelector`](https://wala.github.io/javadoc/com/ibm/wala/ipa/callgraph/ContextSelector.html):
     how does the call graph construction clone methods based on context?
 
 You can define your own pointer analysis policy by customizing a heap
@@ -26,9 +26,9 @@ Heap Model
 A `HeapModel` tells the WALA pointer analysis how to abstract pointers
 and heap locations. The key classes are
 
--   [`PointerKey`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ipa/callgraph/propagation/PointerKey.html):
+-   [`PointerKey`](https://wala.github.io/javadoc/com/ibm/wala/ipa/callgraph/propagation/PointerKey.html):
     a representation of an abstract pointer
--   [`InstanceKey`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ipa/callgraph/propagation/InstanceKey.html):
+-   [`InstanceKey`](https://wala.github.io/javadoc/com/ibm/wala/ipa/callgraph/propagation/InstanceKey.html):
     a representation of an abstract heap location.
 
 For example, a `PointerKey` may represent a local variable or a static field, or an instance field of objects from a particular allocation site, or other variants. More technically, a `PointerKey` is the name for an equivalence class of pointers from the concrete program, which are collected into a single representative in the abstraction.
@@ -62,11 +62,11 @@ Context Selector
 
 Recall that each call graph node represents a method in a particular
 `Context`. The
-[`ContextSelector`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ipa/callgraph/ContextSelector.html)
+[`ContextSelector`](https://wala.github.io/javadoc/com/ibm/wala/ipa/callgraph/ContextSelector.html)
 object controls the policy by which the call graph builds contexts.
 
 The simplest Context is
-[`Everywhere.EVERYWHERE`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ipa/callgraph/impl/Everywhere.html#EVERYWHERE),
+[`Everywhere.EVERYWHERE`](https://wala.github.io/javadoc/com/ibm/wala/ipa/callgraph/impl/Everywhere.html#EVERYWHERE),
 which represents a single, global context for a method.
 
 Other context-policies can represent call-string contexts, contexts
@@ -134,7 +134,7 @@ Let's look at a few of WALA's built-in pointer analysis policies.
 
 The ZeroCFA policy provides a simple, cheap, context-insensitive pointer
 analysis. You can get a call graph builder using the ZeroCFA policy from
-[`Util.makeZeroCFABuilder()`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ipa/callgraph/impl/Util.html#makeZeroCFABuilder(com.ibm.wala.ipa.callgraph.AnalysisOptions,%20com.ibm.wala.ipa.cha.ClassHierarchy,%20com.ibm.wala.ipa.callgraph.AnalysisScope,%20com.ibm.wala.util.warnings.WarningSet))
+[`Util.makeZeroCFABuilder()`](https://wala.github.io/javadoc/com/ibm/wala/ipa/callgraph/impl/Util.html#makeZeroCFABuilder(com.ibm.wala.ipa.callgraph.AnalysisOptions,%20com.ibm.wala.ipa.cha.ClassHierarchy,%20com.ibm.wala.ipa.callgraph.AnalysisScope,%20com.ibm.wala.util.warnings.WarningSet))
 
 -   The `HeapModel` introduces a single `InstanceKey` for every
     concrete type. That is, all objects of a particular type are
@@ -154,27 +154,27 @@ default,
 
 However, there are variants of ZeroOneCFA, depending on some
 optimizations to the heap model provided by the
-[`ZeroXInstanceKeys`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ipa/callgraph/propagation/cfa/ZeroXInstanceKeys.html)
+[`ZeroXInstanceKeys`](https://wala.github.io/javadoc/com/ibm/wala/ipa/callgraph/propagation/cfa/ZeroXInstanceKeys.html)
 class. See the source for more details. Briefly:
 
 -   VanillaZeroOneCFA (see
-    [`Util.makeVanillaZeroOneCFA`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ipa/callgraph/impl/Util.html#makeVanillaZeroOneContainerCFABuilder(com.ibm.wala.ipa.callgraph.AnalysisOptions,%20com.ibm.wala.ipa.cha.ClassHierarchy,%20com.ibm.wala.ipa.callgraph.AnalysisScope,%20com.ibm.wala.util.warnings.WarningSet)))
+    [`Util.makeVanillaZeroOneCFA`](https://wala.github.io/javadoc/com/ibm/wala/ipa/callgraph/impl/Util.html#makeVanillaZeroOneContainerCFABuilder(com.ibm.wala.ipa.callgraph.AnalysisOptions,%20com.ibm.wala.ipa.cha.ClassHierarchy,%20com.ibm.wala.ipa.callgraph.AnalysisScope,%20com.ibm.wala.util.warnings.WarningSet)))
     turns off all optimizations; each allocation is handled separately.
 -   ZeroOneCFA (see
-    [`Util.makeZeroOneCFABuilder`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ipa/callgraph/impl/Util.html#makeZeroOneCFABuilder(com.ibm.wala.ipa.callgraph.AnalysisOptions,%20com.ibm.wala.ipa.cha.ClassHierarchy,%20com.ibm.wala.ipa.callgraph.AnalysisScope,%20com.ibm.wala.util.warnings.WarningSet)))
+    [`Util.makeZeroOneCFABuilder`](https://wala.github.io/javadoc/com/ibm/wala/ipa/callgraph/impl/Util.html#makeZeroOneCFABuilder(com.ibm.wala.ipa.callgraph.AnalysisOptions,%20com.ibm.wala.ipa.cha.ClassHierarchy,%20com.ibm.wala.ipa.callgraph.AnalysisScope,%20com.ibm.wala.util.warnings.WarningSet)))
     turns on the following optimizations
-    -   [SMUSH_STRINGS](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ipa/callgraph/propagation/cfa/ZeroXInstanceKeys.html#SMUSH_STRINGS):
+    -   [SMUSH_STRINGS](https://wala.github.io/javadoc/com/ibm/wala/ipa/callgraph/propagation/cfa/ZeroXInstanceKeys.html#SMUSH_STRINGS):
         individual `String` or `StringBuffer` allocation sites are
         not disambiguated. A single `InstanceKey` represents all
         `String` objects, and a single `InstanceKey` represents all
         `StringBuffer` objects.
-    -   [SMUSH_THROWABLES](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ipa/callgraph/propagation/cfa/ZeroXInstanceKeys.html#SMUSH_THROWABLES):
+    -   [SMUSH_THROWABLES](https://wala.github.io/javadoc/com/ibm/wala/ipa/callgraph/propagation/cfa/ZeroXInstanceKeys.html#SMUSH_THROWABLES):
         individual exception objects are disambiguated by type, and not
         by allocation site.
-    -   [SMUSH_PRIMITIVE_HOLDERS](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ipa/callgraph/propagation/cfa/ZeroXInstanceKeys.html#SMUSH_PRIMITIVE_HOLDERS):
+    -   [SMUSH_PRIMITIVE_HOLDERS](https://wala.github.io/javadoc/com/ibm/wala/ipa/callgraph/propagation/cfa/ZeroXInstanceKeys.html#SMUSH_PRIMITIVE_HOLDERS):
         if a class has no reference fields, then all objects of that
         type are represented by a single `InstanceKey`
-    -   [SMUSH_MANY](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ipa/callgraph/propagation/cfa/ZeroXInstanceKeys.html#SMUSH_MANY):
+    -   [SMUSH_MANY](https://wala.github.io/javadoc/com/ibm/wala/ipa/callgraph/propagation/cfa/ZeroXInstanceKeys.html#SMUSH_MANY):
         if there are more than *k* (current *k=25*) allocation sites of
         a particular type in a single method, then all these sites are
         represented by a single `InstanceKey`. For example, a library
@@ -227,8 +227,8 @@ using a context-insensitive base policy like ZeroCFA.
 Currently, all built-in pointer analysis policies treat calls to
 `Object.clone()` context sensitively, using the concrete type of the
 receiver class as the context (see
-[`CloneContextSelector`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ipa/callgraph/propagation/CloneContextSelector.html)).
-Also, `clone()` has a different IR in each context, to properly model the semantics of the method for the corresponding receiver type (see [`CloneInterpreter`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/analysis/reflection/CloneInterpreter.html)).
+[`CloneContextSelector`](https://wala.github.io/javadoc/com/ibm/wala/ipa/callgraph/propagation/CloneContextSelector.html)).
+Also, `clone()` has a different IR in each context, to properly model the semantics of the method for the corresponding receiver type (see [`CloneInterpreter`](https://wala.github.io/javadoc/com/ibm/wala/analysis/reflection/CloneInterpreter.html)).
 
 There is also significant support for other reflective constructs like
 `Class.forName()`, `Class.newInstance()`, `Method.invoke()`, etc. See

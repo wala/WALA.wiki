@@ -23,17 +23,17 @@ IR Basics
 ---------
 
 The WALA
-[IR](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ssa/IR.html)
+[IR](https://wala.github.io/javadoc/com/ibm/wala/ssa/IR.html)
 class provides an [[SSA]] based
 intermediate representation of a particular method. The IR consists of a
 [control-flow
-graph](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/cfg/ControlFlowGraph.html)
+graph](https://wala.github.io/javadoc/com/ibm/wala/cfg/ControlFlowGraph.html)
 of [basic
-blocks](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/cfg/IBasicBlock.html),
+blocks](https://wala.github.io/javadoc/com/ibm/wala/cfg/IBasicBlock.html),
 along with a set of
-[instructions](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ssa/SSAInstruction.html).
+[instructions](https://wala.github.io/javadoc/com/ibm/wala/ssa/SSAInstruction.html).
 Try the
-[`PDFWalaIR`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/examples/drivers/PDFWalaIR.html)
+[`PDFWalaIR`](https://wala.github.io/javadoc/com/ibm/wala/examples/drivers/PDFWalaIR.html)
 example program to see what an IR looks like.
 
 The current IR implementation is somewhat convoluted, due to historical
@@ -42,13 +42,13 @@ Rather than deal with the underlying implementation, you should try to
 access the IR via its public interfaces. For example, the following
 should be most useful:
 
--   [IR.iterateAllInstructions()](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ssa/IR.html#iterateAllInstructions()): return all the instructions, in an
+-   [IR.iterateAllInstructions()](https://wala.github.io/javadoc/com/ibm/wala/ssa/IR.html#iterateAllInstructions()): return all the instructions, in an
     undefined order. Useful for flow-insensitive analysis.
--   [IR.getControlFlowGraph()](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ssa/IR.html#getControlFlowGraph()): return the control-flow graph, a graph
+-   [IR.getControlFlowGraph()](https://wala.github.io/javadoc/com/ibm/wala/ssa/IR.html#getControlFlowGraph()): return the control-flow graph, a graph
     of IBasicBlock.
--   [IR.getControlFlowGraph().iterateNodes()](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/util/graph/NodeManager.html#iterateNodes()): return an iteration of
+-   [IR.getControlFlowGraph().iterateNodes()](https://wala.github.io/javadoc/com/ibm/wala/util/graph/NodeManager.html#iterateNodes()): return an iteration of
     the nodes (basic blocks) in a control-flow graph.
--   [IBasicBlock.iterateAllInstructions()](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/cfg/IBasicBlock.html#iterateAllInstructions()): iterate all the
+-   [IBasicBlock.iterateAllInstructions()](https://wala.github.io/javadoc/com/ibm/wala/cfg/IBasicBlock.html#iterateAllInstructions()): iterate all the
     instructions in a particular basic block.
 
 If you care about the order in which you iterate over the instructions,
@@ -93,20 +93,20 @@ the method are next (v2, v3, etc). For a static method, v1 represents
 the first parameter.
 
 Most
-[`SSAInstructions`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ssa/SSAInstruction.html)
+[`SSAInstructions`](https://wala.github.io/javadoc/com/ibm/wala/ssa/SSAInstruction.html)
 define at most one variable, and use some number of variables. Each
 instruction carries the numbers of the variables it defs and uses,
 accessible through
-[getDef()](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ssa/SSAInstruction.html#getDef()) and
-[`getUses()`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ssa/SSAInstruction.html#getUse(int)).
+[getDef()](https://wala.github.io/javadoc/com/ibm/wala/ssa/SSAInstruction.html#getDef()) and
+[`getUses()`](https://wala.github.io/javadoc/com/ibm/wala/ssa/SSAInstruction.html#getUse(int)).
 Actually,
-[`SSAInvokeInstructions`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ssa/SSAInvokeInstruction.html)
+[`SSAInvokeInstructions`](https://wala.github.io/javadoc/com/ibm/wala/ssa/SSAInvokeInstruction.html)
 may additionally def a second variable, representing the exceptional
 return value.
 
 Conversely, each variable (value number) will have exactly one def and
 some number of uses. Use the
-[`DefUse`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ssa/DefUse.html)
+[`DefUse`](https://wala.github.io/javadoc/com/ibm/wala/ssa/DefUse.html)
 class to find the instructions that def and use a particular value
 number. If `DefUse` returns `null` as the def for a value number, that
 value number represents either a parameter or a constant. See below for
@@ -116,10 +116,10 @@ statement; see below for more details.
 During SSA translation, stack locations and locals are both translated
 into symbolic virtual registers. For a given SSA value number and
 instruction index, you can use
-[`IR.getLocalNames()`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ssa/IR.html#getLocalNames(int,%20int))
+[`IR.getLocalNames()`](https://wala.github.io/javadoc/com/ibm/wala/ssa/IR.html#getLocalNames(int,%20int))
 to find out the names of the corresponding locals if available. You can
 look at
-[SSABuilder.SSA2LocalMap](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ssa/SSABuilder.html)
+[SSABuilder.SSA2LocalMap](https://wala.github.io/javadoc/com/ibm/wala/ssa/SSABuilder.html)
 to see how the IR keeps track of this information internally.
 
 Phi statements
@@ -144,13 +144,13 @@ Primitive and String constants are represented in the IR as follows.
 Each constant has a corresponding variable, but there is no explicit
 statement in the IR assigning the constant to the variable. To discover
 constants, use the IR's
-[`SymbolTable`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ssa/SymbolTable.html),
+[`SymbolTable`](https://wala.github.io/javadoc/com/ibm/wala/ssa/SymbolTable.html),
 obtained through calling
-[IR.getSymbolTable()](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ssa/IR.html#getSymbolTable()).
-[`SymbolTable.isConstant()`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ssa/SymbolTable.html#isConstant(int))
+[IR.getSymbolTable()](https://wala.github.io/javadoc/com/ibm/wala/ssa/IR.html#getSymbolTable()).
+[`SymbolTable.isConstant()`](https://wala.github.io/javadoc/com/ibm/wala/ssa/SymbolTable.html#isConstant(int))
 will tell you if a particular variable represents a constant (pass in
 the value number of the variable as the parameter), and
-[`SymbolTable.getConstantValue()`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ssa/SymbolTable.html#getConstantValue(int))
+[`SymbolTable.getConstantValue()`](https://wala.github.io/javadoc/com/ibm/wala/ssa/SymbolTable.html#getConstantValue(int))
 will give you the represented value.
 
 Pi nodes (advanced)

@@ -22,20 +22,20 @@ A [`ClassHierarchy`] object allows for resolving references to run-time entities
 
 Note that most names of entities (e.g. `TypeReference`, `TypeName`, `MethodReference`) are canonicalized via hash-consing, to save space.
 
-  [`FieldReference`]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/types/FieldReference.html
-  [`IField`]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/classLoader/IField.html
-  [`ClassLoaderReference`]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/types/ClassLoaderReference.html
-  [`IClassLoader`]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/classLoader/IClassLoader.html
-  [`ClassHierarchy`]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ipa/cha/ClassHierarchy.html
-  [`IMethod`]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/classLoader/IMethod.html
-  [`MethodReference`]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/types/MethodReference.html
-  [`ClassHierarchy.resolveMethod()`]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ipa/cha/ClassHierarchy.html#resolveMethod(com.ibm.wala.types.MethodReference)
-  [`ClassHierarchy.resolveField()`]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ipa/cha/ClassHierarchy.html#resolveField(com.ibm.wala.types.FieldReference)
+  [`FieldReference`]: https://wala.github.io/javadoc/com/ibm/wala/types/FieldReference.html
+  [`IField`]: https://wala.github.io/javadoc/com/ibm/wala/classLoader/IField.html
+  [`ClassLoaderReference`]: https://wala.github.io/javadoc/com/ibm/wala/types/ClassLoaderReference.html
+  [`IClassLoader`]: https://wala.github.io/javadoc/com/ibm/wala/classLoader/IClassLoader.html
+  [`ClassHierarchy`]: https://wala.github.io/javadoc/com/ibm/wala/ipa/cha/ClassHierarchy.html
+  [`IMethod`]: https://wala.github.io/javadoc/com/ibm/wala/classLoader/IMethod.html
+  [`MethodReference`]: https://wala.github.io/javadoc/com/ibm/wala/types/MethodReference.html
+  [`ClassHierarchy.resolveMethod()`]: https://wala.github.io/javadoc/com/ibm/wala/ipa/cha/ClassHierarchy.html#resolveMethod-com.ibm.wala.types.MethodReference-
+  [`ClassHierarchy.resolveField()`]: https://wala.github.io/javadoc/com/ibm/wala/ipa/cha/ClassHierarchy.html#resolveField-com.ibm.wala.types.FieldReference-
 
   [wala.core technical overview]: wala.core_technical_overview "wikilink"
-  [`IMethod`]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/classLoader/IMethod.html
-  [`MethodReference`]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/types/MethodReference.html
-  [`IClass`]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/classLoader/IClass.html
-  [`TypeReference`]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/types/TypeReference.html
-  [`ClassLoaderReference`]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/types/ClassLoaderReference.html
-  [`TypeName`]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/types/TypeName.html
+  [`IMethod`]: https://wala.github.io/javadoc/com/ibm/wala/classLoader/IMethod.html
+  [`MethodReference`]: https://wala.github.io/javadoc/com/ibm/wala/types/MethodReference.html
+  [`IClass`]: https://wala.github.io/javadoc/com/ibm/wala/classLoader/IClass.html
+  [`TypeReference`]: https://wala.github.io/javadoc/com/ibm/wala/types/TypeReference.html
+  [`ClassLoaderReference`]: https://wala.github.io/javadoc/com/ibm/wala/types/ClassLoaderReference.html
+  [`TypeName`]: https://wala.github.io/javadoc/com/ibm/wala/types/TypeName.html

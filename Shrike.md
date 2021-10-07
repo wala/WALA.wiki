@@ -30,7 +30,7 @@ Key “ShrikeBT” classes for manipulating bytecodes:
 
 -   [MethodData]: information about a method
 -   [MethodEditor]: core class for transforming bytecodes via patches
--   [ClassInstrumenter]: convenient way to instrument an existing class. You can grab methods via a ClassReader from [ClassInstrumenter#getReader()](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/shrikeBT/shrikeCT/ClassInstrumenter.html#getReader()), instrument them, and then call [ClassInstrumenter#emitClass()](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/shrikeBT/shrikeCT/ClassInstrumenter.html#emitClass()) to obtain a ClassWriter populated with the modified class.
+-   [ClassInstrumenter]: convenient way to instrument an existing class. You can grab methods via a ClassReader from [ClassInstrumenter#getReader()](https://wala.github.io/javadoc/com/ibm/wala/shrikeBT/shrikeCT/ClassInstrumenter.html#getReader()), instrument them, and then call [ClassInstrumenter#emitClass()](https://wala.github.io/javadoc/com/ibm/wala/shrikeBT/shrikeCT/ClassInstrumenter.html#emitClass()) to obtain a ClassWriter populated with the modified class.
 -   [CTCompiler]: for compiling a ShrikeBT method into bytecodes. Useful if you're creating your own method from scratch. Also see `CTUtils.compileAndAddMethodToClassWriter()` and `MethodData.makeWithDefaultHandlersAndInstToBytecodes()`.
 
 Examples
@@ -38,16 +38,16 @@ Examples
 
 Check out the [com.ibm.wala.shrike.Bench] class for a basic example of instrumenting existing methods. [Dila] has some examples of creating new methods, fields, etc.; see, e.g., `com.ibm.wala.dila.instrumentation.cg.CallGraphInstrumentation.instrument()`. (Note that Dila's use of Shrike is not optimized for performance; in particular, it generates the JVM representation of the instrumented class more times than necessary.)
 
-  [“ShrikeCT”]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/shrikeCT/package-summary.html
-  [ClassReader]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/shrikeCT/ClassReader.html
-  [ClassWriter]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/shrikeCT/ClassWriter.html
-  [MethodData]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/shrikeBT/MethodData.html
-  [MethodEditor]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/shrikeBT/MethodEditor.html
-  [ClassInstrumenter]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/shrikeBT/shrikeCT/ClassInstrumenter.html
-  [CTCompiler]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/shrikeBT/shrikeCT/CTCompiler.html
-  [com.ibm.wala.shrike.Bench]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/shrike/bench/Bench.html
+  [“ShrikeCT”]: https://wala.github.io/javadoc/com/ibm/wala/shrikeCT/package-summary.html
+  [ClassReader]: https://wala.github.io/javadoc/com/ibm/wala/shrikeCT/ClassReader.html
+  [ClassWriter]: https://wala.github.io/javadoc/com/ibm/wala/shrikeCT/ClassWriter.html
+  [MethodData]: https://wala.github.io/javadoc/com/ibm/wala/shrikeBT/MethodData.html
+  [MethodEditor]: https://wala.github.io/javadoc/com/ibm/wala/shrikeBT/MethodEditor.html
+  [ClassInstrumenter]: https://wala.github.io/javadoc/com/ibm/wala/shrikeBT/shrikeCT/ClassInstrumenter.html
+  [CTCompiler]: https://wala.github.io/javadoc/com/ibm/wala/shrikeBT/shrikeCT/CTCompiler.html
+  [com.ibm.wala.shrike.Bench]: https://wala.github.io/javadoc/com/ibm/wala/shrike/bench/Bench.html
   [Dila]: GettingStarted:wala.dila "wikilink"
-  [instruction]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/shrikeBT/IInstruction.html
-  [MethodData]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/shrikeBT/MethodData.html
-  [MethodEditor]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/shrikeBT/MethodEditor.html
-  [bytecode verifier]: http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/shrikeBT/analysis/Verifier.html
+  [instruction]: https://wala.github.io/javadoc/com/ibm/wala/shrikeBT/IInstruction.html
+  [MethodData]: https://wala.github.io/javadoc/com/ibm/wala/shrikeBT/MethodData.html
+  [MethodEditor]: https://wala.github.io/javadoc/com/ibm/wala/shrikeBT/MethodEditor.html
+  [bytecode verifier]: https://wala.github.io/javadoc/com/ibm/wala/shrikeBT/analysis/Verifier.html

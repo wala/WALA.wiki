@@ -5,7 +5,7 @@ Driver
 ------
 
 The
-[`PDFSlice`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/examples/drivers/PDFSlice.html)
+[`PDFSlice`](https://wala.github.io/javadoc/com/ibm/wala/examples/drivers/PDFSlice.html)
 [[Eclipse launcher]] provides a simple driver to
 compute a slice and visualize it as a PDF.
 
@@ -44,9 +44,9 @@ Options
 -------
 
 You can customize slices by choosing
-[`DataDependenceOptions`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ipa/slicer/Slicer.DataDependenceOptions.html)
+[`DataDependenceOptions`](https://wala.github.io/javadoc/com/ibm/wala/ipa/slicer/Slicer.DataDependenceOptions.html)
 and
-[`ControlDependenceOptions`](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ipa/slicer/Slicer.ControlDependenceOptions.html).
+[`ControlDependenceOptions`](https://wala.github.io/javadoc/com/ibm/wala/ipa/slicer/Slicer.ControlDependenceOptions.html).
 
 Available `DataDependenceOptions` include:
 
@@ -81,7 +81,7 @@ paper](https://manu.sridharan.net/files/pldi07.pdf),
 we can use the `DataDependenceOptions.NO_BASE_PTRS` and
 `ControlDependence.NONE` options. To perform optimized
 context-<em>insensitive</em> thin slicing, see the
-[CISlicer](http://wala.sourceforge.net/javadocs/trunk/com/ibm/wala/ipa/slicer/thin/CISlicer.html)
+[CISlicer](https://wala.github.io/javadoc/com/ibm/wala/ipa/slicer/thin/CISlicer.html)
 class.
 
 Example

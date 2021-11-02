@@ -5,38 +5,7 @@ mailing list for what could be improved.
 Getting the code
 ----------------
 
-The JavaScript front end makes use of
-[`Rhino`](http://www.mozilla.org/rhino/) to parse JavaScript and create
-ASTs. The JavaScript front end consists of the projects below, along
-with the core CAst projects and the WALA projects.
-
-` * com.ibm.wala.cast.js (`[`javadoc`](http://wala.sourceforge.net/javadocs/com.ibm.wala.cast.js)`) (`[`source`](https://github.com/wala/WALA/tree/master/com.ibm.wala.cast.js)`)`
-`   o The CAst-based JavaScript front end`
-` * com.ibm.wala.cast.js.rhino`
-`   o Parsing code specific to Rhino`
-` * com.ibm.wala.cast.js.test (`[`javadoc`](http://wala.sourceforge.net/javadocs/com.ibm.wala.cast.js.test)`) (`[`source`](https://github.com/wala/WALA/tree/master/com.ibm.wala.cast.js.test)`)`
-`   o Tests for the CAst-based JavaScript front end`
-` * com.ibm.wala.cast.js.rhino.test`
-`   o Test code specific to Rhino`
-
-For legal reasons, you will need to obtain version 1.7R3 of Rhino from
-[here](http://ftp.mozilla.org/pub/mozilla.org/js/rhino1_7R3.zip) and
-install it as `js.jar` in the `lib/` directory of
-`com.ibm.wala.cast.js.rhino`. Running `ant` on
-`com.ibm.wala.cast.js.rhino/build.xml` should fetch the jar for you.
-Similarly, run `ant` on `com.ibm.wala.cast.js/build.xml` to fetch the
-[`Jericho`](http://jericho.htmlparser.net/docs/index.html) and
-[nu.validator](http://about.validator.nu/htmlparser/) HTML parsers,
-another required dependence.
-
-The test data project also requires some steps to build. Once again for
-legal reasons, we do not include some test program source in the
-project, so you must obtain that separately. Run `ant` on
-`com.ibm.wala.cast.js.test.data/build.xml`
-(`com.ibm.wala.cast.js.test/build.xml` in 1.3.4) to fetch the additional
-test sources. Once you are set up, you should be able to run the JUnit
-tests by executing the `com.ibm.wala.cast.js.rhino.test-JUnit` launcher
-(see Run -\> Run Configurations... -\> JUnit in Eclipse).
+The best way to get started with the JS frontend is to obtain WALA from Maven Central.  The [WALA-start](https://github.com/wala/WALA-start) project shows how to get WALA jars in a Gradle project, and it includes an [example driver](https://github.com/wala/WALA-start/blob/master/src/main/java/com/ibm/wala/examples/drivers/JSCallGraphDriver.java) for building a JavaScript call graph.
 
 Building call graphs
 --------------------
@@ -165,3 +134,17 @@ Prototype Chain
     property reads, and analyses are expected to model the prototype
     lookup semantics for this instruction (call graph construction
     already does so).
+
+Source code project structure
+-----------------------------
+
+The JavaScript front end makes use of
+[`Rhino`](https://github.com/mozilla/rhino) to parse JavaScript and create
+ASTs.  
+
+The JavaScript front end consists of the projects below, along with the core CAst projects and the WALA projects.
+
+* `com.ibm.wala.cast.js` ([source](https://github.com/wala/WALA/tree/master/com.ibm.wala.cast.js)) has most of the JavaScript front-end code, and is independent of which parser is being used to create JavaScript ASTs.
+* `com.ibm.wala.cast.js.rhino` ([source](https://github.com/wala/WALA/tree/master/com.ibm.wala.cast.js.rhino)) has code to translate Rhino ASTs into CAst data structures.
+* `com.ibm.wala.cast.js.nodejs` ([source](https://github.com/wala/WALA/tree/master/com.ibm.wala.cast.js.nodejs)) has some basic support for analysis of [Node.js](https://nodejs.org) code.  Node that this code is not yet available from Maven Central, so you must build WALA from source to use it.
+

@@ -33,8 +33,7 @@ application code itself. Some valid values of _Type_ are:
 -   `binaryDir` for a directory containing class files (with the
     standard package-to-sub-directory correspondence)
 -   `jarFile` for a `.jar` file
--   `sourceFile` and `sourceDir` for source files (for use with a Java
-    source frontend)
+-   `sourceFile` and `sourceDir` for source files.  This is for use with a Java source front end, or to provide source file locations for class files in the scope.  For the latter use case, make sure the class files / directories appear in the scope file _before_ the corresponding `sourceFile` or `sourceDir`.
 
 _Location_ should give the appropriate filesystem path. Here's a
 full example:

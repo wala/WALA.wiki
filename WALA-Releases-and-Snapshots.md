@@ -38,19 +38,19 @@ GPG key setup documentation is here:
 
 http://central.sonatype.org/pages/working-with-pgp-signatures.html
 
-WALA is configured to make use of the `gpg2` command-line tool and `gpg-agent`.  If on Mac, install `pinentry-mac` to get a GUI prompt for your secret key passphrase (otherwise signing archives won't work).  [These instructions](http://www.harpojaeger.com/2017/09/20/enigmail-gnupg-pinentry-on-mac-os-x-using-homebrew) are helpful.
-
-Set up your `~/.gradle/gradle.properties` file with the following properties:
+WALA uses the [Gradle Signing Plugin](https://docs.gradle.org/current/userguide/signing_plugin.html) to sign artifacts.  To be able to sign artifacts, set up your `~/.gradle/gradle.properties` file with the following properties:
 ```
 SONATYPE_NEXUS_USERNAME=xxxxxxxxxx
 SONATYPE_NEXUS_PASSWORD=xxxxxxxxxxxxxx
-signing.gnupg.keyName=xxxxxxxxxxx
+signing.keyId=xxxxxxxxxxxxxx
+signing.password=xxxxxxxxxxxxxx
+signing.secretKeyRingFile=/Users/me/.gnupg/secring.gpg
 ```
-The `signing.gnupg.keyName` property should be the ID of the public key you will use to sign the artifacts; run `gpg2 --list-keys` to find the ID of your public key.
+The `signing.keyId` property should be the ID of the public key you will use to sign the artifacts; run `gpg2 --list-keys` to find the ID of your public key.  With gpg 2.1 or greater you may need to export your secret keys to `secring.gpg`; see details [here](https://docs.gradle.org/current/userguide/signing_plugin.html#sec:signatory_credentials).
 
 ### Tagging and uploading a release
 
-**Important**: Before starting the release process, be sure that the latest WALA master is green on Travis CI.  Otherwise, you may ship a broken release.  Also, make sure others are not pushing to master during the process.  All the steps below should occur with the latest `master` branch checked out.
+**Important**: Before starting the release process, be sure that the latest WALA master is green on Travis CI.  Otherwise, you may ship a broken release.  Also, make sure others are not pushing to master during the process.  All the steps below should occur with the latest `master` branch checked out.  Finally, run `java -version` and make sure you are running a Java 8 virtual machine, to ensure the released jars are JDK 8 compatible.
 
 During development, WALA master uses a SNAPSHOT release version corresponding to the next release (e.g., `1.3.8-SNAPSHOT`).  When all other changes for the release are committed, the first step for tagging a release is to update this version number to a non-SNAPSHOT version, using the `change-version.py` script in the top-level directory.  Run the script as follows (substituting the current SNAPSHOT version number):
 ```

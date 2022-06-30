@@ -4,7 +4,7 @@ This page documents the WALA release process and availability of WALA snapshot b
 
 ### On Sonatype
 
-WALA's Travis CI configuration is set up to upload a new snapshot build to Sonatype on each successful commit to master.  You can see the snapshot builds [here](https://oss.sonatype.org/content/repositories/snapshots/com/ibm/wala/).  As is usual, the version naming scheme is `X.X.X-SNAPSHOT`.
+WALA's GitHub Actions configuration is set up to upload a new snapshot build to Sonatype on each successful commit to master.  You can see the snapshot builds [here](https://oss.sonatype.org/content/repositories/snapshots/com/ibm/wala/).  As is usual, the version naming scheme is `X.X.X-SNAPSHOT`.
 
 ### Installing local snapshots
 

@@ -48,3 +48,8 @@ The current
 implementation is intentionally *mutable*. When modelling synthetic
 classes, we occasionally create new classes on the fly depending on
 results of analysis, especially for J2EE.
+
+Missing Classes
+---------------
+
+If a class `C` in an `AnalysisScope` extends a class that is missing (not present in the scope), `ClassHierarchyFactory.make(scope)` will _not_ add `C` to the final `ClassHierarchy`.  If you would like such classes to be added anyway, use `ClassHierarchyFactory.makeWithRoot(scope)`.  This will add the class `C` and just mark its superclass to be `java.lang.Object`.

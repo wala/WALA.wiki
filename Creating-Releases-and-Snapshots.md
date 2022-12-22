@@ -50,7 +50,7 @@ The `signing.keyId` property should be the ID of the public key you will use to 
 
 ### Tagging and uploading a release
 
-**Important**: Before starting the release process, be sure that the latest WALA master is green on Travis CI.  Otherwise, you may ship a broken release.  Also, make sure others are not pushing to master during the process.  All the steps below should occur with the latest `master` branch checked out.  Finally, run `java -version` and make sure you are running a Java 8 virtual machine, to ensure the released jars are JDK 8 compatible.
+**Important**: Before starting the release process, be sure that the latest WALA master is green on CI.  Otherwise, you may ship a broken release.  Also, make sure others are not pushing to master during the process.  All the steps below should occur with the latest `master` branch checked out.  Finally, run `java -version` and make sure you are running a Java 8 virtual machine, to ensure the released jars are JDK 8 compatible.
 
 During development, WALA master uses a SNAPSHOT release version corresponding to the next release (e.g., `1.3.8-SNAPSHOT`).  When all other changes for the release are committed, the first step for tagging a release is to update this version number to a non-SNAPSHOT version, using the `change-version.py` script in the top-level directory.  Run the script as follows (substituting the current SNAPSHOT version number):
 ```

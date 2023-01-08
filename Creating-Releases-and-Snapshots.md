@@ -24,7 +24,7 @@ You may need to put `mavenLocal` before other repositories while you are testing
 
 ### Publishing released versions locally
 
-You may want to publish a released (non-snapshot) version of WALA to your local Maven repository, e.g., because WALA's test fixture artifacts do not get published to Maven Central alongside other release artifacts.  However, running `./gradlew publishToMavenLocal` for a release version requires signing the artifacts.  To avoid this signing step, run `./gradlew publishLocalPublicationToMavenLocal` instead.  See the discussion [here](https://github.com/wala/WALA/issues/1173#issuecomment-1374776259) for more details.
+You may want to publish a released (non-snapshot) version of WALA to your local Maven repository, e.g., because WALA's test fixture artifacts do not get published to Maven Central alongside other release artifacts.  However, running `./gradlew publishToMavenLocal` for a release version requires signing the artifacts.  To avoid this signing step, run `./gradlew publishLocalPublicationToMavenLocal` instead (this command also works for snapshot versions).  See the discussion [here](https://github.com/wala/WALA/issues/1173#issuecomment-1374776259) for more details.
 
 ## Releases
 

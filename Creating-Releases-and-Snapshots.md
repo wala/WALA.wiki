@@ -58,11 +58,12 @@ The `signing.keyId` property should be the ID of the public key you will use to 
 
 **Important**: Before starting the release process, be sure that the latest WALA master is green on CI.  Otherwise, you may ship a broken release.  Also, make sure others are not pushing to master during the process.  All the steps below should occur with the latest `master` branch checked out.  Finally, run `java -version` and make sure you are running a **JDK 11** virtual machine, to ensure the released jars are JDK 11 compatible.
 
-During development, WALA master uses a SNAPSHOT release version corresponding to the next release (e.g., `1.3.8-SNAPSHOT`).  When all other changes for the release are committed, the first step for tagging a release is to update this version number to a non-SNAPSHOT version, using the `change-version.py` script in the top-level directory.  Run the script as follows (substituting the current SNAPSHOT version number):
+During development, WALA master uses a SNAPSHOT release version corresponding to the next release (e.g., `1.3.8-SNAPSHOT`).  When all other changes for the release are committed, the first step for tagging a release is to update this version number to a non-SNAPSHOT version by modifying the `VERSION_NAME` property in the `gradle.properties` file in the top-level directory:
+```properties
+VERSION_NAME=X.Y.Z
 ```
-./change-version.sh 1.3.8-SNAPSHOT 1.3.8
-```
-This will update various metadata files to have the new version number.  Once this is done, commit the changes:
+
+Once this is done, commit the changes:
 ```
 git commit -am "Prepare for release X.Y.Z."
 ```
@@ -78,9 +79,10 @@ Upload the release files to the staging area for Maven Central:
 ```
 This step may take several minutes.  Also, it will sign the archives, so if you don't have gpg set up correctly, it will fail.  The `--no-parallel` flag is important, to prevent parallel uploads of artifacts, which doesn't work.
 
-Then, update the version to the next snapshot, e.g.:
-```
-./change-version.sh 1.3.8 1.3.9-SNAPSHOT
+Then, modify `gradle.properties` again to update the version to the next snapshot, e.g.:
+
+```properties
+VERSION_NAME=X.Y.Q-SNAPSHOT
 ```
 
 Commit the change:

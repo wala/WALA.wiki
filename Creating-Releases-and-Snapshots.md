@@ -9,12 +9,14 @@ WALA's GitHub Actions configuration is set up to upload a new snapshot build to 
 ### Installing local snapshots
 
 If you have local changes to WALA, you can install them as a snapshot build into your local Maven repository with the following command:
-```
+
+```shell
 ./gradlew publishToMavenLocal
 ```
 
 You can then import this snapshot build from other repositories.  For Gradle, you can use the local Maven repository by writing:
-```
+
+```kotlin
 repositories {
     mavenLocal()
 }
@@ -45,13 +47,15 @@ GPG key setup documentation is here:
 http://central.sonatype.org/pages/working-with-pgp-signatures.html
 
 WALA uses the [Gradle Signing Plugin](https://docs.gradle.org/current/userguide/signing_plugin.html) to sign artifacts.  To be able to sign artifacts, set up your `~/.gradle/gradle.properties` file with the following properties:
-```
+
+```properties
 SONATYPE_NEXUS_USERNAME=xxxxxxxxxx
 SONATYPE_NEXUS_PASSWORD=xxxxxxxxxxxxxx
 signing.keyId=xxxxxxxxxxxxxx
 signing.password=xxxxxxxxxxxxxx
 signing.secretKeyRingFile=/Users/me/.gnupg/secring.gpg
 ```
+
 The `signing.keyId` property should be the ID of the public key you will use to sign the artifacts; run `gpg2 --list-keys` to find the ID of your public key.  With gpg 2.1 or greater you may need to export your secret keys to `secring.gpg`; see details [here](https://docs.gradle.org/current/userguide/signing_plugin.html#sec:signatory_credentials).
 
 ### Tagging and uploading a release
@@ -59,24 +63,29 @@ The `signing.keyId` property should be the ID of the public key you will use to 
 **Important**: Before starting the release process, be sure that the latest WALA master is green on CI.  Otherwise, you may ship a broken release.  Also, make sure others are not pushing to master during the process.  All the steps below should occur with the latest `master` branch checked out.  Finally, run `java -version` and make sure you are running a **JDK 11** virtual machine, to ensure the released jars are JDK 11 compatible.
 
 During development, WALA master uses a SNAPSHOT release version corresponding to the next release (e.g., `1.3.8-SNAPSHOT`).  When all other changes for the release are committed, the first step for tagging a release is to update this version number to a non-SNAPSHOT version by modifying the `VERSION_NAME` property in the `gradle.properties` file in the top-level directory:
+
 ```properties
 VERSION_NAME=X.Y.Z
 ```
 
 Once this is done, commit the changes:
-```
+
+```shell
 git commit -am "Prepare for release X.Y.Z."
 ```
 
 Then, tag the release:
-```
+
+```shell
 git tag -a vX.Y.Z -m "Version X.Y.Z"
 ```
 
 Upload the release files to the staging area for Maven Central:
-```
+
+```shell
 ./gradlew --no-parallel clean publishAllPublicationsToMavenRepository
 ```
+
 This step may take several minutes.  Also, it will sign the archives, so if you don't have gpg set up correctly, it will fail.  The `--no-parallel` flag is important, to prevent parallel uploads of artifacts, which doesn't work.
 
 Then, modify `gradle.properties` again to update the version to the next snapshot, e.g.:
@@ -86,12 +95,14 @@ VERSION_NAME=X.Y.Q-SNAPSHOT
 ```
 
 Commit the change:
-```
+
+```shell
 git commit -am "Prepare next development version."
 ```
 
 Push to master:
-```
+
+```shell
 git push && git push --tags
 ```
 

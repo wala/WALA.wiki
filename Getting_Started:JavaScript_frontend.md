@@ -37,7 +37,7 @@ code in `HTMLCGBuilder.buildHTMLCG()` may also be of interest for
 writing your own driver; in particular it shows how to enable the
 techniques described in the ECOOP'12 paper [Correlation Tracking for
 Points-To Analysis of
-JavaScript](http://researcher.ibm.com/researcher/files/us-msridhar/ECOOP12Correlation.pdf).
+JavaScript](https://manu.sridharan.net/files/ECOOP12Correlation.pdf).
 
 For each JS file *f*, the call graph will contain a `CGNode`
 representing the top-level code in *f*, and functions declared within

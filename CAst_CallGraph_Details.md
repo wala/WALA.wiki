@@ -28,7 +28,7 @@ proposition. Issues are further complicated in JavaScript, since nested
 functions may be returned as closures, in which case lexical writes
 operate on the closure rather than a local variable on the call stack.
 While the code to implement this technique lives on (e.g., see
-[SSAConversion](https://github.com/wala/WALA/blob/master/cast/source/java/com/ibm/wala/cast/ir/ssa/SSAConversion.java)),
+[SSAConversion](https://github.com/wala/WALA/blob/master/cast/src/main/java/com/ibm/wala/cast/ir/ssa/SSAConversion.java)),
 we have transitioned to a simpler approach that we believe should have
 little precision loss in practice.
 

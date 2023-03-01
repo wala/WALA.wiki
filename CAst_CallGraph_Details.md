@@ -47,7 +47,7 @@ variable and treating lexical accesses appropriately. Specifically:
 -   Conceptually, the pointer analysis maintains a copy of an exposed
     variable for each `CGNode` representing the declaring function (see
     the `UpwardFunargPointerKey` inner class in
-    [`AstSSAPropagationCallGraphBuilder`](https://github.com/wala/WALA/blob/master/cast/source/java/com/ibm/wala/cast/ipa/callgraph/AstSSAPropagationCallGraphBuilder.java)).
+    [`AstSSAPropagationCallGraphBuilder`](https://github.com/wala/WALA/blob/master/cast/src/main/java/com/ibm/wala/cast/ipa/callgraph/AstSSAPropagationCallGraphBuilder.java)).
 -   Given a lexical access of *v* declared in function *f* from `CGNode`
     *n*, the `AstSSAPropagationCallGraphBuilder.getLexicalDefiners()`
     method discovers the relevant `CGNode`s for *f*. First, it computes
@@ -55,7 +55,7 @@ variable and treating lexical accesses appropriately. Specifically:
     "receiver" for *n*. (In JavaScript, `v1` holds the abstract
     location(s) for the invoked function, *not* the `this` argument.)
     The receiver / function is assumed to be of type
-    [`ScopeMappingInstanceKey`](https://github.com/wala/WALA/blob/master/cast/source/java/com/ibm/wala/cast/ipa/callgraph/ScopeMappingInstanceKeys.java#L74),
+    [`ScopeMappingInstanceKey`](https://github.com/wala/WALA/blob/master/cast/src/main/java/com/ibm/wala/cast/ipa/callgraph/ScopeMappingInstanceKeys.java#L74),
     an `InstanceKey` that maintains information about lexical parents of
     the method allocating the function. For each
     `ScopeMappingInstanceKey`, we invoke `getFunargNodes` to find the

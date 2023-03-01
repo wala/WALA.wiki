@@ -29,7 +29,7 @@ call graph for all the JavaScript loaded from some HTML file as follows:
     CallGraph CG = com.ibm.wala.cast.js.test.JSCallGraphBuilderUtil.makeHTMLCG(url_of_html_file);
 
 (You can get a URL for a local `File f` by calling `f.toURI().toURL()`.)
-[`HTMLCGBuilder`](https://github.com/wala/WALA/blob/master/cast/js/rhino/test/harness-src/com/ibm/wala/cast/js/rhino/test/HTMLCGBuilder.java)
+[`HTMLCGBuilder`](https://github.com/wala/WALA/blob/master/cast/js/rhino/src/test/java/com/ibm/wala/cast/js/rhino/test/HTMLCGBuilder.java)
 in the `com.ibm.wala.cast.js.rhino.test` project is a command-line
 driver for building a call graph for the JS code referenced from an HTML
 file. See the docs on the `main` method for command-line parameters. The

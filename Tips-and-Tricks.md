@@ -18,7 +18,7 @@ Many analyses (e.g. call graph construction) may run dramatically faster when an
 
 WALA supports an XML-based **exclusions file**, which tells WALA to _ignore certain classes or packages_. Using an exclusions file can drastically speed up analysis, although of course introduces potential unsoundness.
 
-For example, you can use the following code (from [CallGraphTestUtil](https://github.com/wala/WALA/blob/master/com.ibm.wala.core.tests/src/com/ibm/wala/core/tests/callGraph/CallGraphTestUtil.java)) to build an analysis scope that excludes classes based on an exclusions file.
+For example, you can use the following code (from [CallGraphTestUtil](https://github.com/wala/WALA/blob/master/core.tests/src/com/ibm/wala/core/tests/callGraph/CallGraphTestUtil.java)) to build an analysis scope that excludes classes based on an exclusions file.
 
     public static AnalysisScope makeJ2SEAnalysisScope(String scopeFile, String exclusionsFile) {
       AnalysisScope scope = AnalysisScopeReader.read(scopeFile, exclusionsFile, MY_CLASSLOADER);
@@ -27,7 +27,7 @@ For example, you can use the following code (from [CallGraphTestUtil](https://gi
 
 For a client that uses this, see the [CallGraphTest.testPrimordial()](https://github.com/wala/WALA/blob/95fde985336f6e6d6c72a18418b7f82535544ea4/com.ibm.wala.core.tests/src/com/ibm/wala/core/tests/callGraph/CallGraphTest.java#L246) unit test.
 
-Here are the contents of [GUIExclusions.txt](https://github.com/wala/WALA/blob/master/com.ibm.wala.core.tests/dat/GUIExclusions.txt), an exclusions file which tells WALA to ignore [AWT](http://java.sun.com/products/jdk/awt/)-related classes. When using these exclusions, WALA pretends that classes from `java.awt` don't exist.
+Here are the contents of [GUIExclusions.txt](https://github.com/wala/WALA/blob/master/core/src/test/resources/GUIExclusions.txt), an exclusions file which tells WALA to ignore [AWT](http://java.sun.com/products/jdk/awt/)-related classes. When using these exclusions, WALA pretends that classes from `java.awt` don't exist.
 
     java\/awt\/.*
     javax\/swing\/.*

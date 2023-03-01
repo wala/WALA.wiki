@@ -52,9 +52,9 @@ Configuring WALA properties
 
 You will need to set up a few Java properties files before you can run the WALA code.
 
-In the `com.ibm.wala.core` project, you need to copy the file [`dat/wala.properties.sample`](https://github.com/wala/WALA/tree/master/com.ibm.wala.core/dat/wala.properties.sample?view=markup) to `dat/wala.properties`. You need to then edit `wala.properties` to reflect your environment. See the properties file for the detailed instructions on what properties you must set. For beginners, we recommend you set the `java_runtime_dir` property (which is mandatory) and the `output_dir` property (required for some tests below like `PDFTypeHierarchy`). Note that the directory specified for `output_dir` must exist on the filesystem; WALA will not create it.
+In the `com.ibm.wala.core` project, you need to copy the file [`dat/wala.properties.sample`](https://github.com/wala/WALA/tree/master/core/src/main/resources/wala.properties.sample?view=markup) to `dat/wala.properties`. You need to then edit `wala.properties` to reflect your environment. See the properties file for the detailed instructions on what properties you must set. For beginners, we recommend you set the `java_runtime_dir` property (which is mandatory) and the `output_dir` property (required for some tests below like `PDFTypeHierarchy`). Note that the directory specified for `output_dir` must exist on the filesystem; WALA will not create it.
 
-In the `com.ibm.wala.core.tests` project, you need to copy the file [`dat/wala.examples.properties.sample`](https://github.com/wala/WALA/tree/master/com.ibm.wala.core.tests/dat/wala.examples.properties.sample?view=markup) to `dat/wala.examples.properties`. For the moment, there are no mandatory settings in this file that you need to worry about, so move on. We will describe a few of the other optional properties shortly.
+In the `com.ibm.wala.core.tests` project, you need to copy the file [`dat/wala.examples.properties.sample`](https://github.com/wala/WALA/tree/master/core/src/test/resources/wala.examples.properties.sample?view=markup) to `dat/wala.examples.properties`. For the moment, there are no mandatory settings in this file that you need to worry about, so move on. We will describe a few of the other optional properties shortly.
 
 Note that on Windows all paths must be specified using '/' and not '\\'!
 

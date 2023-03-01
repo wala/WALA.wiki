@@ -18,10 +18,10 @@ JavaScript file:
     CallGraph CG = com.ibm.wala.cast.js.test.JSCallGraphBuilderUtil.makeScriptCG("dir", "file.js");
 
 The call graph has a "fake" root node, and its successors are
-[`prologue.js`](https://github.com/wala/WALA/blob/master/com.ibm.wala.cast.js/dat/prologue.js),
+[`prologue.js`](https://github.com/wala/WALA/blob/master/cast/js/dat/prologue.js),
 which contains models of built-in JS functions, and your JS files. For
 JavaScript executed in a browser, WALA additionally includes a
-[`preamble.js`](https://github.com/wala/WALA/blob/master/com.ibm.wala.cast.js/dat/preamble.js)
+[`preamble.js`](https://github.com/wala/WALA/blob/master/cast/js/dat/preamble.js)
 file modeling certain aspects of the DOM and its APIs. You can create a
 call graph for all the JavaScript loaded from some HTML file as follows:
 
@@ -29,7 +29,7 @@ call graph for all the JavaScript loaded from some HTML file as follows:
     CallGraph CG = com.ibm.wala.cast.js.test.JSCallGraphBuilderUtil.makeHTMLCG(url_of_html_file);
 
 (You can get a URL for a local `File f` by calling `f.toURI().toURL()`.)
-[`HTMLCGBuilder`](https://github.com/wala/WALA/blob/master/com.ibm.wala.cast.js.rhino.test/harness-src/com/ibm/wala/cast/js/rhino/test/HTMLCGBuilder.java)
+[`HTMLCGBuilder`](https://github.com/wala/WALA/blob/master/cast/js/rhino/test/harness-src/com/ibm/wala/cast/js/rhino/test/HTMLCGBuilder.java)
 in the `com.ibm.wala.cast.js.rhino.test` project is a command-line
 driver for building a call graph for the JS code referenced from an HTML
 file. See the docs on the `main` method for command-line parameters. The
@@ -96,7 +96,7 @@ instructions as follows:
 
 You can also construct IRs for all methods without building a call
 graph. This technique is used, e.g., by the
-[`CorrelationFinder`](https://github.com/wala/WALA/blob/master/com.ibm.wala.cast.js/source/com/ibm/wala/cast/js/ipa/callgraph/correlations/CorrelationFinder.java)
+[`CorrelationFinder`](https://github.com/wala/WALA/blob/master/cast/js/source/com/ibm/wala/cast/js/ipa/callgraph/correlations/CorrelationFinder.java)
 class. Here is some code, lifted from `CorrelationFinder`, for doing so,
 given a `URL url` for an HTML file (some imports have been elided):
 
@@ -144,7 +144,7 @@ ASTs.
 
 The JavaScript front end consists of the projects below, along with the core CAst projects and the WALA projects.
 
-* `com.ibm.wala.cast.js` ([source](https://github.com/wala/WALA/tree/master/com.ibm.wala.cast.js)) has most of the JavaScript front-end code, and is independent of which parser is being used to create JavaScript ASTs.
-* `com.ibm.wala.cast.js.rhino` ([source](https://github.com/wala/WALA/tree/master/com.ibm.wala.cast.js.rhino)) has code to translate Rhino ASTs into CAst data structures.
-* `com.ibm.wala.cast.js.nodejs` ([source](https://github.com/wala/WALA/tree/master/com.ibm.wala.cast.js.nodejs)) has some basic support for analysis of [Node.js](https://nodejs.org) code.  Node that this code is not yet available from Maven Central, so you must build WALA from source to use it.
+* `com.ibm.wala.cast.js` ([source](https://github.com/wala/WALA/tree/master/cast/js)) has most of the JavaScript front-end code, and is independent of which parser is being used to create JavaScript ASTs.
+* `com.ibm.wala.cast.js.rhino` ([source](https://github.com/wala/WALA/tree/master/cast/js/rhino)) has code to translate Rhino ASTs into CAst data structures.
+* `com.ibm.wala.cast.js.nodejs` ([source](https://github.com/wala/WALA/tree/master/cast/js/nodejs)) has some basic support for analysis of [Node.js](https://nodejs.org) code.  Node that this code is not yet available from Maven Central, so you must build WALA from source to use it.
 

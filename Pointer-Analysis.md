@@ -209,14 +209,14 @@ precision, e.g., `System.arraycopy()`.
 determines which methods get this treatment.
 
 ### Call-Site Sensitivity/K-CFA
-For call-site sensitivity, The context of each CGNode consists of the last k call sites of the call chains. Wala uses a call [CallString](https://github.com/wala/WALA/blob/3e78ff7dc6ae03337404aff53c5aa9635cef0152/com.ibm.wala.core/src/com/ibm/wala/ipa/callgraph/propagation/cfa/CallString.java) to record these call sites.  You can use [Util.makeNCFABuilder()](https://github.com/wala/WALA/blob/677a292abe515f737278ad1b79a4fef853c6211e/com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/impl/Util.java#L552) to create a call graph builder based on call-site sensitivity. For the heap abstraction, Wala uses the [CallStringContext](https://github.com/wala/WALA/blob/master/com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/cfa/CallStringContext.java) of CGNode as the heap context to qualify it, and uses allocation sites ([AllocationSiteInNode](https://github.com/wala/WALA/blob/master/com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/AllocationSiteInNode.java)) to represent allocations.
+For call-site sensitivity, The context of each CGNode consists of the last k call sites of the call chains. Wala uses a call [CallString](https://github.com/wala/WALA/blob/3e78ff7dc6ae03337404aff53c5aa9635cef0152/com.ibm.wala.core/src/com/ibm/wala/ipa/callgraph/propagation/cfa/CallString.java) to record these call sites.  You can use [Util.makeNCFABuilder()](https://github.com/wala/WALA/blob/677a292abe515f737278ad1b79a4fef853c6211e/com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/impl/Util.java#L552) to create a call graph builder based on call-site sensitivity. For the heap abstraction, Wala uses the [CallStringContext](https://github.com/wala/WALA/blob/master/core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/cfa/CallStringContext.java) of CGNode as the heap context to qualify it, and uses allocation sites ([AllocationSiteInNode](https://github.com/wala/WALA/blob/master/core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/AllocationSiteInNode.java)) to represent allocations.
 
 ### Object Sensitivity/K-Obj
 
 Object-Sensitivity is regarded as arguably the best for pointer analysis in object-oriented languages (like Java). Contrary to K-CFA, a K-Obj analysis uses k object allocation sites as context elements. Wala uses [AllocationString](https://github.com/wala/WALA/blob/aa6601d312fbd0e11532fa463a56cefe7e5c99f3/com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/cfa/AllocationString.java) to record these allocation sites.  Use [Util.makeNObjBuilder()](https://github.com/wala/WALA/blob/677a292abe515f737278ad1b79a4fef853c6211e/com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/impl/Util.java#L591) or [Util.makeVanillaNObjBuilder()](https://github.com/wala/WALA/blob/677a292abe515f737278ad1b79a4fef853c6211e/com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/impl/Util.java#L624) to create a call graph builder based on the obj sensitivity. The relevant Context information is as follows: 
 
 - For virtual method calls, the context is an [AllocationStringContext](https://github.com/wala/WALA/blob/aa6601d312fbd0e11532fa463a56cefe7e5c99f3/com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/cfa/AllocationStringContext.java), which contains an [AllocationString](https://github.com/wala/WALA/blob/aa6601d312fbd0e11532fa463a56cefe7e5c99f3/com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/cfa/AllocationString.java) inside.
-- For static method calls, a few well-known static factory methods from the standard libraries use [CallerSiteContext](https://github.com/wala/WALA/blob/master/com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/cfa/CallerSiteContext.java). Otherwise, directly copy the context of the last non-static method as the context of the called method.
+- For static method calls, a few well-known static factory methods from the standard libraries use [CallerSiteContext](https://github.com/wala/WALA/blob/master/core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/cfa/CallerSiteContext.java). Otherwise, directly copy the context of the last non-static method as the context of the called method.
 - For an object(fixed at allocation) : The heap context is the same as the context of CGNode, has the same number of allocation sites.
 
 ### Contexts for Reflection
@@ -260,7 +260,7 @@ following:
 -   Reduce the context sensitivity of the pointer analysis (see above).
 -   Reduce WALA's reflection handling by calling
     `setReflectionOptions()` on the
-    [`AnalysisOptions`](https://github.com/wala/WALA/blob/master/com.ibm.wala.core/src/com/ibm/wala/ipa/callgraph/AnalysisOptions.java)
+    [`AnalysisOptions`](https://github.com/wala/WALA/blob/master/core/src/com/ibm/wala/ipa/callgraph/AnalysisOptions.java)
     an object used for pointer analysis. You may have to tinker to see what setting enables scalability for your application.
 
 Demand-Driven Pointer Analysis

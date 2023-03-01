@@ -28,7 +28,7 @@ proposition. Issues are further complicated in JavaScript, since nested
 functions may be returned as closures, in which case lexical writes
 operate on the closure rather than a local variable on the call stack.
 While the code to implement this technique lives on (e.g., see
-[SSAConversion](https://github.com/wala/WALA/blob/master/com.ibm.wala.cast/source/java/com/ibm/wala/cast/ir/ssa/SSAConversion.java)),
+[SSAConversion](https://github.com/wala/WALA/blob/master/cast/source/java/com/ibm/wala/cast/ir/ssa/SSAConversion.java)),
 we have transitioned to a simpler approach that we believe should have
 little precision loss in practice.
 
@@ -40,14 +40,14 @@ variable and treating lexical accesses appropriately. Specifically:
 -   Lexical accesses are determined by building symbol tables while
     generating the CAst from a language-specific AST. The relevant code
     is in
-    [`AstTranslator`](https://github.com/wala/WALA/blob/master/com.ibm.wala.cast/src/main/java/com/ibm/wala/cast/ir/translator/AstTranslator.java),
+    [`AstTranslator`](https://github.com/wala/WALA/blob/master/cast/src/main/java/com/ibm/wala/cast/ir/translator/AstTranslator.java),
     e.g., the `doLexicallyScopedRead` and `doLexicallyScopedWrite`
     methods. Note that with this scheme, we expect the implementation of
     `AstTranslator.useLocalValuesForLexicalVars()` to return `false`.
 -   Conceptually, the pointer analysis maintains a copy of an exposed
     variable for each `CGNode` representing the declaring function (see
     the `UpwardFunargPointerKey` inner class in
-    [`AstSSAPropagationCallGraphBuilder`](https://github.com/wala/WALA/blob/master/com.ibm.wala.cast/source/java/com/ibm/wala/cast/ipa/callgraph/AstSSAPropagationCallGraphBuilder.java)).
+    [`AstSSAPropagationCallGraphBuilder`](https://github.com/wala/WALA/blob/master/cast/source/java/com/ibm/wala/cast/ipa/callgraph/AstSSAPropagationCallGraphBuilder.java)).
 -   Given a lexical access of *v* declared in function *f* from `CGNode`
     *n*, the `AstSSAPropagationCallGraphBuilder.getLexicalDefiners()`
     method discovers the relevant `CGNode`s for *f*. First, it computes
@@ -55,7 +55,7 @@ variable and treating lexical accesses appropriately. Specifically:
     "receiver" for *n*. (In JavaScript, `v1` holds the abstract
     location(s) for the invoked function, *not* the `this` argument.)
     The receiver / function is assumed to be of type
-    [`ScopeMappingInstanceKey`](https://github.com/wala/WALA/blob/master/com.ibm.wala.cast/source/java/com/ibm/wala/cast/ipa/callgraph/ScopeMappingInstanceKeys.java#L74),
+    [`ScopeMappingInstanceKey`](https://github.com/wala/WALA/blob/master/cast/source/java/com/ibm/wala/cast/ipa/callgraph/ScopeMappingInstanceKeys.java#L74),
     an `InstanceKey` that maintains information about lexical parents of
     the method allocating the function. For each
     `ScopeMappingInstanceKey`, we invoke `getFunargNodes` to find the

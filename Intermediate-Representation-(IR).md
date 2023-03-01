@@ -79,7 +79,7 @@ For these purposes, check out the class `PrunedCFG`.
 To do some basic navigation of a CFG, check out the `Util` class in
 `com.ibm.wala.cfg`:
 
-https://github.com/wala/WALA/blob/master/com.ibm.wala.core/src/main/java/com/ibm/wala/cfg/Util.java
+https://github.com/wala/WALA/blob/master/core/src/main/java/com/ibm/wala/cfg/Util.java
 
 This class gives utility methods to find, for example, the taken and not-taken successors of conditional branches.  
 

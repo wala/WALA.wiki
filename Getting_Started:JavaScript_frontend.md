@@ -18,10 +18,10 @@ JavaScript file:
     CallGraph CG = com.ibm.wala.cast.js.test.JSCallGraphBuilderUtil.makeScriptCG("dir", "file.js");
 
 The call graph has a "fake" root node, and its successors are
-[`prologue.js`](https://github.com/wala/WALA/blob/master/cast/js/dat/prologue.js),
+[`prologue.js`](https://github.com/wala/WALA/blob/master/cast/js/src/main/resources/prologue.js),
 which contains models of built-in JS functions, and your JS files. For
 JavaScript executed in a browser, WALA additionally includes a
-[`preamble.js`](https://github.com/wala/WALA/blob/master/cast/js/dat/preamble.js)
+[`preamble.js`](https://github.com/wala/WALA/blob/master/cast/js/src/main/resources/preamble.js)
 file modeling certain aspects of the DOM and its APIs. You can create a
 call graph for all the JavaScript loaded from some HTML file as follows:
 

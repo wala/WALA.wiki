@@ -14,7 +14,7 @@
   - [[Troubleshooting]]
   - [[Tips and Tricks]]
 - [[Tutorials]]
-- [[Javadoc]]
+- [Javadoc](https://wala.github.io/javadoc/)
 - [[Publications]]
 
 #### Developer Information

@@ -100,7 +100,7 @@ Commit the change:
 git commit -am "Prepare next development version."
 ```
 
-Push to master:
+Push to master (you will need to temporarily disable the branch protection to do this):
 
 ```shell
 git push && git push --tags

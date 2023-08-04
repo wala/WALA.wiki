@@ -83,7 +83,7 @@ git tag -a vX.Y.Z -m "Version X.Y.Z"
 Upload the release files to the staging area for Maven Central:
 
 ```shell
-./gradlew --no-parallel clean publishAllPublicationsToMavenRepository
+./gradlew --no-parallel --no-configuration-cache clean publishAllPublicationsToMavenRepository
 ```
 
 This step may take several minutes.  Also, it will sign the archives, so if you don't have gpg set up correctly, it will fail.  The `--no-parallel` flag is important, to prevent parallel uploads of artifacts, which doesn't work.

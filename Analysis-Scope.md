@@ -54,7 +54,7 @@ Extension,Java,jarFile,/workspace/myapp/lib/someLib.jar
 Application,Java,binaryDir,/workspace/myApp/bin
 ```
 
-As an alternative to scope files, there are APIs in the [`AnalysisScope`](https://github.com/wala/WALA/blob/ccd4fcbd2f9ed692a65ab92b643b7f70bc0e1f5e/core/src/main/java/com/ibm/wala/ipa/callgraph/AnalysisScope.java#L72) class to programmatically build up a scope with all types of entries.
+As an alternative to scope files, there are APIs in the [`AnalysisScope`](https://github.com/wala/WALA/blob/ccd4fcbd2f9ed692a65ab92b643b7f70bc0e1f5e/core/src/main/java/com/ibm/wala/ipa/callgraph/AnalysisScope.java#L72) class to programmatically build up a scope with different types of entries (see the `add*ToScope` methods).
 
 Exclusions files
 ----------------

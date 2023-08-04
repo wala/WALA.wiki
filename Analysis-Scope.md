@@ -12,16 +12,26 @@ format:
 
 For Java, _Classloader_ is one of `Primordial`, `Extension`, or
 `Application` (see [[Naming Java Entities]]). `Primordial` is
-reserved for the Java standard libraries.  If you want to use the same standard
-library as the JVM WALA is running on for analysis, the following two
+reserved for the Java standard libraries.  If you want to analyze the same standard
+library as the JVM WALA runs on for analysis, the following two
 lines for `Primordial` should do the right thing:
 
     Primordial,Java,stdlib,none
     Primordial,Java,jarFile,primordial.jar.model
 
-If you would like to analyze some other version of the Java standard library, remove the
-`Primordial,Java,stdlib,none` line, and instead add lines of the form
-`Primordial,Java,stdlib,/path/to/lib.jar` for each standard library jar file
+The above lines will include _all_ modules from the running VM's standard library.  To include only the `java.base` module, use the `base` option for `stdlib` as follows:
+
+    Primordial,Java,stdlib,base
+    Primordial,Java,jarFile,primordial.jar.model
+
+If you would like to add modules beyond `java.base` you can add `jdkModule` lines with the module names, e.g.:
+
+    Primordial,Java,stdlib,base
+    Primordial,Java,jdkModule,java.desktop
+    Primordial,Java,jarFile,primordial.jar.model
+
+If you would like to analyze some other version of the Java standard library (not from the standard library), instead of the `Primordial,Java,stdlib,none` line, add lines of the form
+`Primordial,Java,stdlib,/path/to/lib.jar` for each standard library jar or jmod file
 you would like to analyze (e.g., an `rt.jar` file).  Retain the `Primordial,Java,jarFile,primordial.jar.model`
 line so that appropriate library models are used.
 

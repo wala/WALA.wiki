@@ -146,5 +146,5 @@ The JavaScript front end consists of the projects below, along with the core CAs
 
 * `com.ibm.wala.cast.js` ([source](https://github.com/wala/WALA/tree/master/cast/js)) has most of the JavaScript front-end code, and is independent of which parser is being used to create JavaScript ASTs.
 * `com.ibm.wala.cast.js.rhino` ([source](https://github.com/wala/WALA/tree/master/cast/js/rhino)) has code to translate Rhino ASTs into CAst data structures.
-* `com.ibm.wala.cast.js.nodejs` ([source](https://github.com/wala/WALA/tree/master/cast/js/nodejs)) has some basic support for analysis of [Node.js](https://nodejs.org) code.  Node that this code is not yet available from Maven Central, so you must build WALA from source to use it.
+* `com.ibm.wala.cast.js.nodejs` ([source](https://github.com/wala/WALA/tree/master/cast/js/nodejs)) has some basic support for analysis of [Node.js](https://nodejs.org) code. Note that this code is not yet available from Maven Central, so you must build WALA from source to use it.
 

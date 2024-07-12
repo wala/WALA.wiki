@@ -65,6 +65,11 @@ follows:
 For further technical details on how WALA constructs call graphs for
 JavaScript, see [[CAst Call Graph Details]].
 
+Building call graphs
+--------------------
+
+WALA also contains an implementation of the Approximate Call Graphs (ACG) algorithm desribed in the ICSE'13 paper [Efficient construction of approximate call graphs for JavaScript IDE services](https://manu.sridharan.net/files/ICSE-2013-Approximate.pdf).  You can run the ACG algorithm using the [`FieldBasedCGUtil`](https://github.com/wala/WALA/blob/96cb8983ada720d0a42ddff27f0feb598f5a748a/cast/js/src/main/java/com/ibm/wala/cast/js/util/FieldBasedCGUtil.java) class.  You can see an example driver in WALA-start [here](https://github.com/wala/WALA-start/blob/34bc18cc52a1472a3981e65c52ac4b37b9ab0171/src/main/java/com/ibm/wala/examples/drivers/FieldBasedJSCallGraphDriver.java).
+
 Building IRs
 ------------
 

@@ -63,7 +63,7 @@ follows:
     }
 
 For further technical details on how WALA constructs call graphs for
-JavaScript, see [[CAst CallGraph Details]].
+JavaScript, see [[CAst Call Graph Details]].
 
 Building IRs
 ------------

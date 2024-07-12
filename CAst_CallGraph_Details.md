@@ -67,6 +67,3 @@ variable and treating lexical accesses appropriately. Specifically:
     corresponding `UpwardFunargPointerKey` objects for *v*, and then add
     the appropriate constraints on the key depending on whether the
     access is a read or a write.
-
-Context Sensitivity
--------------------

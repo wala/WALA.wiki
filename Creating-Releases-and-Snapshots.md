@@ -106,4 +106,4 @@ At this point, it is ok for others to push to master.
 
 ### Completing the release on Sonatype
 
-Log in to [Maven Central Repository](https://central.sonatype.com/publishing/deployments) with your credentials.  Then, click "Staging Repositories" on the left.  Scrolling down the list, you should eventually see something like "comibmwala_xxxx", where xxxx is a number.  Select that repo, and click "Release" at the top of the repository.  After that completes, the staging repo should be dropped and no longer appear on the list.  After some further delay (usually minutes, possibly hours), the artifacts will become available on Maven Central.
+Log in to [Maven Central Repository](https://central.sonatype.com/publishing/deployments) with your credentials and publish the artifact.

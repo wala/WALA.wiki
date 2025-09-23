@@ -30,7 +30,9 @@ If you would like to add modules beyond `java.base` you can add `jdkModule` line
     Primordial,Java,jdkModule,java.desktop
     Primordial,Java,jarFile,primordial.jar.model
 
-If you would like to analyze some other version of the Java standard library (not from the standard library), instead of the `Primordial,Java,stdlib,none` line, add lines of the form
+**NOTE:** for WALA to analyze the running VM's standard library, you must be using a JDK that provides `.jmod` files.  Of note, recent [Eclipse Temurin](https://adoptium.net) JDKs do _not_ provide these files; see [this issue](https://github.com/adoptium/temurin-build/issues/4035).  We recommend using another OpenJDK build instead, like from [Zulu](https://www.azul.com/downloads/#zulu).
+
+If you would like to analyze some other version of the Java standard library (not from the running JVM), instead of the `Primordial,Java,stdlib,none` line, add lines of the form
 `Primordial,Java,stdlib,/path/to/lib.jar` for each standard library jar or jmod file
 you would like to analyze (e.g., an `rt.jar` file).  Retain the `Primordial,Java,jarFile,primordial.jar.model`
 line so that appropriate library models are used.

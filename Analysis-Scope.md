@@ -41,14 +41,27 @@ line so that appropriate library models are used.
 application, while `Application` entries should be used for the
 application code itself. Some valid values of _Type_ are:
 
--   `classFile` for a single `.class` file
+-   `classFile` for a single `.class` file, given either as a filesystem path or as a classpath 
+    resource name (e.g., an entry inside a JAR)
 -   `binaryDir` for a directory containing class files (with the
     standard package-to-sub-directory correspondence)
 -   `jarFile` for a `.jar` file
--   `sourceFile` and `sourceDir` for source files.  This is for use with a Java source front end, or to provide source file locations for class files in the scope.  For the latter use case, make sure the class files / directories appear in the scope file _before_ the corresponding `sourceFile` or `sourceDir`.
+-   `sourceFile` and `sourceDir` for source files.  This is for use with a Java source front end, or 
+    to provide source file locations for class files in the scope.  For the latter use case, make
+    sure the class files / directories appear in the scope file _before_ the corresponding
+    `sourceFile` or `sourceDir`. As with `classFile`, a `sourceFile` location may be either a
+    filesystem path or a classpath resource name.
 
-_Location_ should give the appropriate filesystem path. Here's a
-full example:
+_Location_ should give the appropriate filesystem path.
+However, for `classFile` and `sourceFile` entries, the location is first resolved as a classpath
+resource via the `ClassLoader` passed to `AnalysisScopeReader.readJavaScope()`, and only falls back
+to a filesystem path relative to the current working directory
+(`FileProvider.getURLFromClassLoader`) if no `ClassLoader`-resolved resource is found. This behavior
+means that a class or source file packaged inside a JAR on the analysis classpath can be named
+directly. For example, `Application,Java,classFile,hello/Hello.class` resolves even when
+`hello/Hello.class` exists only as an entry of some `hello.jar` on the analysis classpath rather
+than as a real file. Other entry types (`binaryDir`, `sourceDir`, `jarFile`, `stdlib`) still require
+actual filesystem locations. Here's a full example:
 ```
 Primordial,Java,stdlib,none
 Primordial,Java,jarFile,primordial.jar.model
